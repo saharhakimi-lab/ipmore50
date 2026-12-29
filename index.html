@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>מבדק בנושא כתובת IP כתובת MAC | מורים: סהר & ענאן</title>
+<title>מבדק בנושא כתובת IP וכתובת MAC | המורה: סהר</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&family=Rubik:wght@600;700;800;900&family=Varela+Round&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&family=Rubik:wght@600;700;800;900&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
 <script src="https://cdn.tailwindcss.com"></script>
 <style>
 :root{
@@ -184,12 +184,17 @@ body{
   color: var(--primary-blue);
 }
 
-.code-block, code, pre, .eng, .mono, span[dir="ltr"] {
+.code-block, pre {
   font-family: 'Fira Code', monospace;
   direction: ltr;
   text-align: left;
-  display: inline-block;
-  unicode-bidi: embed;
+  display: block;
+  unicode-bidi: isolate;
+}
+code, .eng, .mono, span[dir="ltr"] {
+  font-family: 'Fira Code', monospace;
+  direction: ltr;
+  unicode-bidi: isolate;
 }
 .wrap{max-width:1150px; margin:0 auto; padding:0 24px;}
 h1,h2,h3{font-weight:700; margin:0 0 10px;}
@@ -200,7 +205,7 @@ p{margin:0 0 14px; color:var(--muted); font-size: 18px;}
 .steps{display:flex; gap:4px; flex:1;}
 .step{flex:1; height:8px; border-radius:4px; background:#D8CDA8; position:relative; overflow:hidden;}
 .step.done{background:var(--ok);}
-.progress-pct{font-size:15px; color:var(--muted); font-family:'Fira Code',monospace; font-weight:bold; white-space:nowrap;}
+.progress-pct{font-size:15px; color:var(--muted); font-family:'Fira Code',monospace; font-weight:bold; white-space:nowrap; direction:ltr; unicode-bidi:isolate;}
 header.hero{padding:40px 0 30px; border-bottom:2px solid var(--border);}
 .hero-content{display:flex; align-items:center; justify-content:space-between; gap:28px;}
 .crazy-avatar{
@@ -244,24 +249,32 @@ h1.title b{color:var(--stick); font-weight: inherit;}
 }
 section{padding:40px 0;}
 .quiz-q{background:var(--panel); border:2px solid var(--border); border-radius:var(--radius); padding:26px; margin-bottom:22px; box-shadow:0 3px 10px rgba(0,0,0,0.03);}
-.quiz-q-num{font-family:'Fira Code',monospace; color:var(--muted2); font-size:14px; margin-bottom:6px; direction:ltr; text-align:right; font-weight:600;}
+.quiz-q-num{font-family:'Heebo',sans-serif; color:var(--muted2); font-size:14px; margin-bottom:6px; direction:rtl; text-align:right; font-weight:600;}
 .quiz-q-text { font-size: 19px; font-weight: 700; color: var(--text); }
 .quiz-opts{display:flex; flex-direction:column; gap:10px; margin-top:14px;}
-.quiz-opt{background:var(--panel2); border:2px solid var(--border); border-radius:10px; padding:14px 18px; cursor:pointer; text-align:right; font-size:17px; font-weight:500; transition:all 0.15s;}
+.quiz-opt{display:block; width:100%; font-family:inherit; color:var(--text); background:var(--panel2); border:2px solid var(--border); border-radius:10px; padding:14px 18px; cursor:pointer; text-align:right; font-size:17px; font-weight:500; transition:all 0.15s;}
+.quiz-opt:focus-visible{outline:3px solid var(--stick); outline-offset:2px;}
 .quiz-opt:hover{border-color:var(--stick); background:#E6DCC8;}
 .quiz-opt.selected{border-color:var(--stick); background:rgba(29,78,216,0.12); font-weight:700;}
 .quiz-opt.correct{background:rgba(5,150,105,0.15) !important; border-color:var(--ok) !important; color:var(--ok) !important; font-weight:700;}
 .quiz-opt.wrong{background:rgba(220,38,38,0.15) !important; border-color:var(--bad) !important; color:var(--bad) !important; font-weight:700;}
-.quiz-opt.disabled{pointer-events:none;}
+.quiz-opt.disabled, .quiz-opt:disabled{pointer-events:none; cursor:default;}
 .quiz-explain{margin-top:14px; padding:14px; background:var(--panel2); border-radius:10px; font-size:16px; display:none; border-right:4px solid var(--stick); direction: rtl; text-align: right;}
 .quiz-explain.show{display:block;}
 button.btn{background:var(--stick); color:#FFFFFF; border:none; border-radius:10px; padding:14px 28px; font-family:'Heebo', sans-serif; font-weight:700; font-size:18px; cursor:pointer; transition:transform .1s, opacity .15s;}
 button.btn:hover{opacity:0.9;}
 button.btn:active{transform:scale(0.97);}
+button.btn:disabled{opacity:0.55; cursor:not-allowed; transform:none;}
+button.btn:focus-visible{outline:3px solid var(--stick); outline-offset:2px;}
 button.btn.teacher{background: linear-gradient(135deg, #10B981 0%, #059669 100%); color: #FFF;}
 button.btn.track{background: linear-gradient(135deg, #6366F1 0%, #4F46E5 100%); color: #FFF;}
 .completion{text-align:center; padding:40px 24px; background:var(--panel); border:3px solid var(--ok); border-radius:var(--radius); display:none; margin-top:30px;}
 .completion.show{display:block;}
+.teacher-banner{display:none; background:#ECFDF5; border:2px solid var(--ok); color:#065F46; border-radius:12px; padding:14px 18px; margin-bottom:20px; font-weight:700; text-align:center;}
+.teacher-banner.show{display:block;}
+.retry-btn{margin-top:14px; display:none;}
+.retry-btn.show{display:inline-block;}
+.quiz-q.unanswered{border-color:#F59E0B; box-shadow:0 0 0 3px rgba(245,158,11,0.2);}
 .footer-note{text-align:center; color:var(--muted2); font-size:14px; margin-top:50px;}
 </style>
 </head>
@@ -270,7 +283,7 @@ button.btn.track{background: linear-gradient(135deg, #6366F1 0%, #4F46E5 100%); 
 <!-- TOP NAV HEADER -->
 <div class="top-nav">
   <div class="subject-badge">
-    יא'7 לומדים תקשוב עם המורה סהר וענאן
+    יא'7 לומדים תקשוב עם המורה סהר
   </div>
   <div class="nav-left-group">
     <a href="https://docs.google.com/spreadsheets/d/1ST6yqMkaGEGbKd9-IFwuNWK5Fewitiih/edit?usp=drivesdk&ouid=113437576564980980412&rtpof=true&sd=true" target="_blank" rel="noopener noreferrer" class="excel-btn">
@@ -282,7 +295,7 @@ button.btn.track{background: linear-gradient(135deg, #6366F1 0%, #4F46E5 100%); 
 
     <!-- תפריט דפי עזר נפתח (בלשונית חדשה לעקיפת חסימות Sites) -->
     <div class="dropdown" id="helpDropdown">
-      <button type="button" class="dropbtn" onclick="toggleDropdown(event)">📄 דפי עזר ▼</button>
+      <button type="button" class="dropbtn" id="helpDropBtn" aria-expanded="false" aria-haspopup="true" onclick="toggleDropdown(event)">📄 דפי עזר ▼</button>
       <div class="dropdown-content">
         <a href="https://drive.google.com/file/d/1ZcMIy8SjhM5IJo0bRwc49oRre2TIzQQi/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">📄 דפי עזר כלליים</a>
         <a href="https://drive.google.com/file/d/1FsoHiyyFYIElgTkhWrbIuExRMT-EQ5da/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">🔢 דפי המרות</a>
@@ -298,9 +311,9 @@ button.btn.track{background: linear-gradient(135deg, #6366F1 0%, #4F46E5 100%); 
 
 <div class="progressbar">
   <div class="progressbar-inner">
-    <div class="progressbar-title">📝 מבדק בנושא כתובת IP כתובת MAC (50 שאלות)</div>
+    <div class="progressbar-title" id="progressTitle">📝 מבדק בנושא כתובת IP וכתובת MAC (51 שאלות)</div>
     <div class="steps" id="stepsBar"></div>
-    <div class="progress-pct" id="progressPct">0/50</div>
+    <div class="progress-pct" id="progressPct" dir="ltr">0/51</div>
   </div>
 </div>
 
@@ -309,8 +322,8 @@ button.btn.track{background: linear-gradient(135deg, #6366F1 0%, #4F46E5 100%); 
   <div class="hero-content">
     <div class="hero-text">
       <div class="eyebrow">Networking Fundamentals · Exam</div>
-      <h1 class="title">מבדק בנושא <b>כתובת IP כתובת MAC</b></h1>
-      <p class="subtitle">הערכת ידע מקיפה בנושאי כתובות IPv4, מסכות רשת, מחלקות, כתובות מיוחדות, כתובות MAC פרוטוקולי תקשורת ומודל שבע השכבות.</p>
+      <h1 class="title">מבדק בנושא <b>כתובת IP וכתובת MAC</b></h1>
+      <p class="subtitle">הערכת ידע מקיפה בנושאי כתובות IPv4, מסכות רשת, מחלקות, כתובות מיוחדות, כתובות MAC, פרוטוקולי תקשורת ומודל שבע השכבות.</p>
     </div>
     <img src="https://lh3.googleusercontent.com/d/1fzqv93VKIW_VT8-e1HdJxBmbU2sFnwlb" alt="אווטר מסתובב" class="crazy-avatar">
   </div>
@@ -318,11 +331,11 @@ button.btn.track{background: linear-gradient(135deg, #6366F1 0%, #4F46E5 100%); 
   <div class="student-card">
     <div class="teacher-note">
       <b>🌴 אחרי חופשת סוכות אנו במסע לקראת הצלחה בבגרות -</b><br>
-      המורה <b>סהר</b> ו<b>ענאן</b> גאים בכם מאוד על הדרך, ההשקעה וההתמדה. על אף הקושי והאתגרים - למדתם, הוכחתם רצינות אז קחו נשימה עמוקה, השתמשו בדפי העזר בלבד, ובהצלחה במבדק !
+      המורה <b>סהר</b> גאה בכם מאוד על הדרך, ההשקעה וההתמדה. על אף הקושי והאתגרים - למדתם והוכחתם רצינות, אז קחו נשימה עמוקה, השתמשו בדפי העזר בלבד, ובהצלחה במבדק!
     </div>
 
     <div class="flex flex-col sm:flex-row gap-4 items-center">
-      <label class="font-bold text-lg whitespace-nowrap">שם התלמיד/ה המלא:</label>
+      <label for="studentName" class="font-bold text-lg whitespace-nowrap">שם התלמיד/ה המלא:</label>
       <input type="text" id="studentName" placeholder="הכנס שם פרטי ומשפחה..." class="w-full p-3 border-2 border-slate-300 rounded-xl font-sans text-lg outline-none focus:border-blue-600 bg-white">
     </div>
   </div>
@@ -330,39 +343,54 @@ button.btn.track{background: linear-gradient(135deg, #6366F1 0%, #4F46E5 100%); 
 
 <section id="quizSection">
 <div class="flex justify-between items-center mb-6 flex-wrap gap-4">
-  <h2 class="text-2xl font-bold">ענה על כל 50 השאלות:</h2>
+  <h2 class="text-2xl font-bold" id="quizHeading">ענה על כל 51 השאלות:</h2>
   <div class="flex gap-3">
-    <button class="btn track text-base" onclick="openTrackingSheet()">מעקב 📊</button>
-    <button class="btn teacher text-base" onclick="unlockTeacherAnswers()">כניסת מורה 🎓</button>
+    <button type="button" class="btn track text-base" onclick="openTrackingSheet()">מעקב 📊</button>
+    <button type="button" class="btn teacher text-base" onclick="unlockTeacherAnswers()">כניסת מורה 🎓</button>
   </div>
 </div>
+<div class="teacher-banner" id="teacherBanner" role="status">מצב תצוגת מורה פעיל — התשובות הנכונות וההסברים מוצגים, וכפתור ההגשה נעול כדי למנוע רישום ציון שגוי.</div>
 <div id="quizContainer"></div>
 <div style="text-align:center; margin-top:35px;">
-  <button class="btn" onclick="submitQuiz()" style="font-size:20px; padding:18px 40px;">הגש מבדק וסנכרן ציון 🚀</button>
+  <button type="button" id="submitBtn" class="btn" onclick="submitQuiz()" style="font-size:20px; padding:18px 40px;">הגש מבדק וסנכרן ציון 🚀</button>
 </div>
 </section>
 
 <div class="completion" id="completionBox">
   <h2 id="scoreTitle" class="text-3xl font-bold mb-2"></h2>
   <p id="scoreText" class="text-xl text-slate-700 mb-4"></p>
-  <div id="syncStatus" class="text-base font-mono text-blue-700"></div>
+  <div id="syncStatus" class="text-base font-sans font-semibold text-blue-700" role="status" aria-live="polite"></div>
+  <button type="button" id="retrySyncBtn" class="btn retry-btn" onclick="retrySync()">נסה לשלוח שוב 🔄</button>
 </div>
 
-<div class="footer-note">מערכת מבדקים דיגיטלית — מורשת סהר & ענאן 2026</div>
+<div class="footer-note">מערכת מבדקים דיגיטלית — מורשת סהר 2026</div>
 </div>
 
 <script>
 const GOOGLE_SHEET_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbw6e-ScMwkXfTgyHtHerfqnQnRGBRSQmp40rHITm4lMpOsyoN80JppwQWFQp-qGmkja/exec";
 
 /* ============ DROPDOWN FUNCTIONS ============ */
+function setDropdownOpen(isOpen) {
+  const dropdown = document.getElementById('helpDropdown');
+  const btn = document.getElementById('helpDropBtn');
+  if (!dropdown) return;
+  dropdown.classList.toggle('open', isOpen);
+  if (btn) btn.setAttribute('aria-expanded', String(isOpen));
+}
+
 function toggleDropdown(e) {
   e.stopPropagation();
-  document.getElementById('helpDropdown').classList.toggle('open');
+  const dropdown = document.getElementById('helpDropdown');
+  if (!dropdown) return;
+  setDropdownOpen(!dropdown.classList.contains('open'));
 }
 
 document.addEventListener('click', function() {
-  const dropdown = document.getElementById('helpDropdown');
-  if (dropdown) dropdown.classList.remove('open');
+  setDropdownOpen(false);
+});
+
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') setDropdownOpen(false);
 });
 
 const quizData = [
@@ -385,34 +413,34 @@ const quizData = [
   { q: "מה מייצגים 3 הבייטים (24 הביטים) הראשונים בכתובת MAC?", opts: ["מזהה המחשב הספציפי", "כתובת ה-IP של השרת", "מזהה היצרן של כרטיס הרשת (OUI)", "מסכת רשת המשנה"], correct: 2, explain: "החצי הראשון בכתובת MAC מוקצה ע\"י ארגון IEEE ומזהה את יצרן כרטיס הרשת." },
   { q: "מהי כתובת ה-Broadcast ברמת שכבה 2 (MAC Broadcast)?", opts: ["00:00:00:00:00:00", "FF:FF:FF:FF:FF:FF", "255.255.255.255", "AA:BB:CC:DD:EE:FF"], correct: 1, explain: "בשכבה 2, כתובת שבה כל הביטים הם 1 מיוצגת ב-Hex כ-FF:FF:FF:FF:FF:FF." },
   { q: "איזה פרוטוקול אחראי לתרגם כתובת IP ידועה לכתובת MAC לא ידועה ברשת המקומית?", opts: ["DNS", "DHCP", "ICMP", "ARP"], correct: 3, explain: "פרוטוקול ARP (Address Resolution Protocol) ממפה כתובות IP לכתובות MAC." },
-  { q: "איזה סוג הודעת ARP נשלח לכל המחשבים ברשת המקומית ב-Broadcast כדי לגלות MAC?", opts: ["ARP Reply", "ARP Ping", "ARP Request", "ARP ICMP"], correct: 2, explain: "הודעת ARP Request נשלחת ב-Broadcast לכל הרשת כדי לשאול 'למי שייכת כתובת ה-IP זו?'." },
+  { q: "איזו הודעת ARP נשלחת לכל המחשבים ברשת המקומית ב-Broadcast כדי לגלות כתובת MAC?", opts: ["ARP Reply", "ARP Ping", "ARP Request", "ARP ICMP"], correct: 2, explain: "הודעת ARP Request נשלחת ב-Broadcast לכל הרשת כדי לשאול 'למי שייכת כתובת ה-IP הזו?'." },
 
   // חלק 4: IPv4, מסכות ופרפיקסים
-  { q: "כמה ביטים בסך הכל מרכיבים כתובת IPv4?", opts: ["16 ביטים", "32 ביטים", "48 ביטים", "128 ביטים"], correct: 1, explain: "כתובת IPv4 מורכבת מ-32 ביטים המחולקות ל-4 אוקטטים." },
+  { q: "כמה ביטים בסך הכל מרכיבים כתובת IPv4?", opts: ["16 ביטים", "32 ביטים", "48 ביטים", "128 ביטים"], correct: 1, explain: "כתובת IPv4 מורכבת מ-32 ביטים המחולקים ל-4 אוקטטים." },
   { q: "מהי מסכת רשת המשנה המיוצגת בפרפיקס /24?", opts: ["255.0.0.0", "255.255.0.0", "255.255.255.255", "255.255.255.0"], correct: 3, explain: "פרפיקס /24 אומר ש-24 הביטים הראשונים דלוקים, כלומר 255.255.255.0." },
   { q: "מהי מסכת רשת המשנה הדיפולטיבית של פרפיקס /16?", opts: ["255.0.0.0", "255.255.0.0", "255.255.255.0", "255.255.255.128"], correct: 1, explain: "פרפיקס /16 מייצג מסכה של 255.255.0.0." },
   { q: "בסאבנט של /24, כמה ביטים מוקצים עבור מזהה המארח (Host ID)?", opts: ["8 ביטים", "16 ביטים", "24 ביטים", "32 ביטים"], correct: 0, explain: "מתוך 32 ביטים, 24 מוקצים לרשת ונותרים 8 ביטים למארחים (32 - 24 = 8)." },
   { q: "כמה כתובות IP חוקיות שניתן לחלק למחשבים קיימות ברשת /24?", opts: ["256", "254", "255", "252"], correct: 1, explain: "בסך הכל 256 כתובות (2 בחזקת 8), פחות 2 כתובות שמורות (רשת וברודקאסט) = 254." },
 
   // חלק 5: מחלקות IP (Classes)
-  { q: "לאיזו מחלקה (Class) שייכת הכתובת 10.20.30.40?", opts: ["Class B", "Class A", "Class C", "Class D"], correct: 1, explain: "אוקטט ראשון בטווח 1-127 שייך למחלקה Class A." },
+  { q: "לאיזו מחלקה (Class) שייכת הכתובת 10.20.30.40?", opts: ["Class B", "Class A", "Class C", "Class D"], correct: 1, explain: "אוקטט ראשון בטווח 1-126 שייך למחלקה Class A (טווח 127.0.0.0/8 שמור ל-Loopback)." },
   { q: "לאיזו מחלקה שייכת הכתובת 172.25.100.1?", opts: ["Class A", "Class B", "Class C", "Class D"], correct: 1, explain: "אוקטט ראשון בטווח 128-191 שייך למחלקה Class B." },
   { q: "לאיזו מחלקה שייכת הכתובת 192.168.5.10?", opts: ["Class A", "Class B", "Class D", "Class C"], correct: 3, explain: "אוקטט ראשון בטווח 192-223 שייך למחלקה Class C." },
   { q: "למה משמש טווח הכתובות של Class D (224.0.0.0 עד 239.255.255.255)?", opts: ["שידור לכל הרשת (Broadcast)", "כתובות פרטיות בבית", "שידור לקבוצה מוגדרת (Multicast)", "בדיקות פנימיות של כרטיס הרשת"], correct: 2, explain: "מחלקה D מיועדת לתקשורת Multicast." },
 
   // חלק 6: כתובות פרטיות, ציבוריות וכתובות מיוחדות
   { q: "מהו טווח הכתובות הפרטיות ב-Class C לפי RFC 1918?", opts: ["10.0.0.0 - 10.255.255.255", "192.168.0.0 - 192.168.255.255", "172.16.0.0 - 172.31.255.255", "169.254.0.0 - 169.254.255.255"], correct: 1, explain: "טווח הכתובות הפרטיות ב-Class C הוא 192.168.0.0/16." },
-  { q: "איזו כתובת מבין הבאות هي כתובת ציבורית (Public IP) הניתנית לניתוב באינטרנט?", opts: ["10.0.0.1", "172.16.0.5", "192.168.1.25", "8.8.4.4"], correct: 3, explain: "8.8.4.4 (Google DNS) هي כתובת ציבורית. כל השאר פרטיות." },
-  { q: "מהי המשמעות שמחשב קיבל כתובת IP בטווח 169.254.x.x?", opts: ["המחשב התחבר בהצלחה לאינטרנט", "חלה שגיאה בקבלת כתובת משרת DHCP, והמחשב הקצה לעצמו כתובת APIPA", "כתובת זו هي כתובת הניתוב הדיפולטיבית של הנתב", "זהו שרת ה-DNS המרכזי של הרשת"], correct: 1, explain: "כתובת APIPA מוקצית אוטומטית ע\"י מערכת ההפעלה כששרת DHCP אינו זמין." },
-  { q: "האם מחשב שקיבל כתובת APIPA (169.254.x.x) יכול לגלוש באתרי אינטרנט חיצוניים?", opts: ["כן, ללא הגבלה", "כן, בתנאי שהסוויטש חדש", "לא, כיוון שאין כתובת Default Gateway והכתובת אינה נתובית מחוץ לסגמנט", "רק אם מדובר במחשב נייד"], correct: 2, explain: "כתובת APIPA מאפשרת תקשורת מקומית בלבד ולא גלישה לאינטרנט." },
+  { q: "איזו כתובת מבין הבאות היא כתובת ציבורית (Public IP) הניתנת לניתוב באינטרנט?", opts: ["10.0.0.1", "172.16.0.5", "192.168.1.25", "8.8.4.4"], correct: 3, explain: "8.8.4.4 (Google DNS) היא כתובת ציבורית. כל השאר פרטיות." },
+  { q: "מהי המשמעות של כך שמחשב קיבל כתובת IP בטווח 169.254.x.x?", opts: ["המחשב התחבר בהצלחה לאינטרנט", "חלה שגיאה בקבלת כתובת משרת DHCP, והמחשב הקצה לעצמו כתובת APIPA", "כתובת זו היא כתובת הניתוב הדיפולטיבית של הנתב", "זהו שרת ה-DNS המרכזי של הרשת"], correct: 1, explain: "כתובת APIPA מוקצית אוטומטית ע\"י מערכת ההפעלה כששרת DHCP אינו זמין." },
+  { q: "האם מחשב שקיבל כתובת APIPA (169.254.x.x) יכול לגלוש באתרי אינטרנט חיצוניים?", opts: ["כן, ללא הגבלה", "כן, בתנאי שהסוויטש חדש", "לא, כיוון שאין כתובת Default Gateway והכתובת אינה ניתנת לניתוב מחוץ לסגמנט", "רק אם מדובר במחשב נייד"], correct: 2, explain: "כתובת APIPA מאפשרת תקשורת מקומית בלבד ולא גלישה לאינטרנט." },
   { q: "למה משמשת הכתובת המיוחדת 127.0.0.1?", opts: ["בדיקה עצמית של רכיב התקשורת במחשב (Loopback)", "שידור לכל מחשבי הרשת", "כתובת הנתב הדיפולטיבי", "כתובת שרת ה-DHCP"], correct: 0, explain: "127.0.0.1 היא כתובת Loopback המשמשת לבדיקת מחסנית הפרוטוקולים הפנימית (TCP/IP stack)." },
 
   // חלק 7: חישובי רשת - מזהה רשת, ברודקאסט, וטווח חוקי
   { q: "נתונה הכתובת 192.168.1.50/24. מהי כתובת הרשת (Network ID)?", opts: ["192.168.1.1", "192.168.1.0", "192.168.1.255", "192.168.0.0"], correct: 1, explain: "בסאבנט /24, כתובת הרשת מתקבלת מאיפוס האוקטט האחרון ל-0." },
   { q: "נתונה הכתובת 192.168.1.50/24. מהי כתובת ה-Broadcast של הרשת?", opts: ["192.168.1.0", "192.168.1.1", "192.168.255.255", "192.168.1.255"], correct: 3, explain: "בסאבנט /24, כתובת ה-Broadcast מתקבלת כשהאוקטט האחרון הוא 255." },
   { q: "מהי הכתובת החוקית הראשונה שניתן להגדיר על מחשב ברשת 10.0.0.0/8?", opts: ["10.0.0.0", "10.0.0.255", "10.0.0.1", "10.1.0.1"], correct: 2, explain: "הכתובת הראשונה החוקית היא כתובת הרשת פלוס 1 (10.0.0.1)." },
-  { q: "מהי הכתובת החוקית האחרונה שניתן להגדיר על מחשב ברשת 192.168.10.0/24?", opts: ["192.168.10.254", "192.168.10.255", "192.168.10.250", "192.168.10.1"], correct: 0, explain: "הכתובת האחרונה החוקית هي כתובת ה-Broadcast פחות 1 (192.168.10.254)." },
-  { q: "מדוע לא ניתן להקצות את הכתובת 172.16.255.255/16 למחשב קצה?", opts: ["כי היא כתובת פרטית", "כי هي שייכת למחלקת Class C", "כי זוהי כתובת Broadcast של הרשת", "כי هي כתובת APIPA"], correct: 2, explain: "כתובת שבה כל ביטי המארח הם 1 משמשת ככתובת Broadcast ואינה ניתנת להקצאה למארח." },
+  { q: "מהי הכתובת החוקית האחרונה שניתן להגדיר על מחשב ברשת 192.168.10.0/24?", opts: ["192.168.10.254", "192.168.10.255", "192.168.10.250", "192.168.10.1"], correct: 0, explain: "הכתובת האחרונה החוקית היא כתובת ה-Broadcast פחות 1 (192.168.10.254)." },
+  { q: "מדוע לא ניתן להקצות את הכתובת 172.16.255.255/16 למחשב קצה?", opts: ["כי היא כתובת פרטית", "כי היא שייכת למחלקה Class C", "כי זוהי כתובת Broadcast של הרשת", "כי היא כתובת APIPA"], correct: 2, explain: "כתובת שבה כל ביטי המארח הם 1 משמשת ככתובת Broadcast ואינה ניתנת להקצאה למארח." },
 
   // חלק 8: פרוטוקולים, פורטים ופרוטוקולי רשת מקומית
   { q: "איזה פרוטוקול משמש לבדיקת זמינות ואיכות תקשורת בין רכיבים ברשת (פקודת Ping)?", opts: ["ICMP", "ARP", "DHCP", "DNS"], correct: 0, explain: "פרוטוקול ICMP (Internet Control Message Protocol) משמש להודעות שגיאה ובדיקת חיות (Ping)." },
@@ -421,22 +449,26 @@ const quizData = [
   { q: "איזה פרוטוקול משמש לבקשת דפי אינטרנט מוצפנים ומאובטחים, ובאיזה פורט הוא עובד?", opts: ["HTTP | Port 80", "SSH | Port 22", "FTP | Port 21", "HTTPS | Port 443"], correct: 3, explain: "HTTPS משתמש בפורט 443 מעל TCP להעברת מידע מוצפן ברשת." },
   { q: "מהו הפורט והפרוטוקול המשמש להתחברות מרחוק מוצפנת ומאובטחת לציוד רשת?", opts: ["Port 23 | Telnet", "Port 22 | SSH", "Port 80 | HTTP", "Port 53 | DNS"], correct: 1, explain: "SSH (Secure Shell) עובד בפורט 22 TCP ומספק תקשורת מוצפנת." },
   { q: "מהם מספרי הפורטים שבהם משתמש פרוטוקול DHCP?", opts: ["Ports 20 ו-21", "Ports 80 ו-443", "Ports 67 ו-68", "Ports 110 ו-25"], correct: 2, explain: "DHCP משתמש בפורטים 67 (שרת) ו-68 (לקוח) מעל UDP." },
-  { q: "מהו הבדל המרכזי בין פרוטוקול TCP ל-UDP בשכבת התחבורה?", opts: ["TCP אינו אמין, UDP אמין מאוד", "TCP מבוסס חיבור ואמין (עם אישור הגעה), UDP אינו מבוסס חיבור ומהיר", "UDP עובד בשכבה 3, TCP בשכבה 2", "אין שום הבדל ביניהם"], correct: 1, explain: "TCP מבטיח הגעת נתונים (Connection-oriented), בעוד UDP מתמקד במהירות (Connectionless)." },
-  { q: "מהی 'לחיצת יד משולשת' (3-Way Handshake) ובאיזה פרוטוקול היא מבוצעת?", opts: ["תהליך הקמת חיבור אמין ב-TCP (SYN, SYN-ACK, ACK)", "תהליך התחברות ב-UDP", "תהליך חלוקת IP ב-DHCP", "תהליך תרגום כתובות ב-ARP"], correct: 0, explain: "TCP מקים חיבור באמצעות שלוש הודעות: SYN, SYN-ACK, ACK." },
+  { q: "מהו ההבדל המרכזי בין פרוטוקול TCP ל-UDP בשכבת התחבורה?", opts: ["TCP אינו אמין, UDP אמין מאוד", "TCP מבוסס חיבור ואמין (עם אישור הגעה), UDP אינו מבוסס חיבור ומהיר", "UDP עובד בשכבה 3, TCP בשכבה 2", "אין שום הבדל ביניהם"], correct: 1, explain: "TCP מבטיח הגעת נתונים (Connection-oriented), בעוד UDP מתמקד במהירות (Connectionless)." },
+  { q: "מהי 'לחיצת יד משולשת' (3-Way Handshake) ובאיזה פרוטוקול היא מבוצעת?", opts: ["תהליך הקמת חיבור אמין ב-TCP (SYN, SYN-ACK, ACK)", "תהליך התחברות ב-UDP", "תהליך חלוקת IP ב-DHCP", "תהליך תרגום כתובות ב-ARP"], correct: 0, explain: "TCP מקים חיבור באמצעות שלוש הודעות: SYN, SYN-ACK, ACK." },
 
   // חלק 9: שאלות מתקדמות וסוגיות תקשורת
-  { q: "מה תתרחש במידה ושני מחשבים באותה רשת יוגדרו ידנית עם אותה כתובת IP בדיוק?", opts: ["שניהם יגלשו במהירות כפולה", "הנתב ישנה את הכתובת לאחד מהם אוטומטית", "תיווצר התנגשות כתובות (IP Address Conflict) והתקשורת תשתבש", "לא יקרה דבר, הכל יעבוד כרגיל"], correct: 2, explain: "כפילות כתובות IP גורמת להתנגשות (IP Conflict) ומשבישה את ניתוב החבילות." },
-  { q: "איזה רכיב ברשת משמש כ'שער יציאה' (Default Gateway) עבור מחשבי הרשת המקומית?", opts: ["המתג (Switch)", "שרת ה-DNS", "כרטיס הרשת של המחשב", "ממשק הנתב (Router) המחובר לרשת המקומית"], correct: 3, explain: "ה-Default Gateway هو כתובת ה-IP של הנתב המקומי שאליו נשלחת תעבורה המיועדת מחוץ לרשת." },
+  { q: "מה יתרחש אם שני מחשבים באותה רשת יוגדרו ידנית עם אותה כתובת IP בדיוק?", opts: ["שניהם יגלשו במהירות כפולה", "הנתב ישנה את הכתובת לאחד מהם אוטומטית", "תיווצר התנגשות כתובות (IP Address Conflict) והתקשורת תשתבש", "לא יקרה דבר, הכל יעבוד כרגיל"], correct: 2, explain: "כפילות כתובות IP גורמת להתנגשות (IP Conflict) ומשבשת את ניתוב החבילות." },
+  { q: "איזה רכיב ברשת משמש כ'שער יציאה' (Default Gateway) עבור מחשבי הרשת המקומית?", opts: ["המתג (Switch)", "שרת ה-DNS", "כרטיס הרשת של המחשב", "ממשק הנתב (Router) המחובר לרשת המקומית"], correct: 3, explain: "ה-Default Gateway הוא כתובת ה-IP של הנתב המקומי שאליו נשלחת תעבורה המיועדת מחוץ לרשת." },
   { q: "מהו תפקיד פרוטוקול NAT (Network Address Translation)?", opts: ["לחלק כתובות IP אוטומטיות", "לתרגם כתובות IP פרטיות לכתובת IP ציבורית אחת או יותר בעת יציאה לאינטרנט", "לתרגם כתובות MAC לכתובות IP", "להבטיח שהודעות PING יגיעו ליעד"], correct: 1, explain: "NAT מתרגם כתובות פרטיות לכתובת ציבורית כדי לאפשר גלישה באינטרנט." },
-  { q: "מהی כתובת ה-Broadcast הכללית של סגמנט ברמת IPv4 (Limited Broadcast)?", opts: ["0.0.0.0", "255.255.255.255", "127.0.0.1", "192.168.1.255"], correct: 1, explain: "255.255.255.255 משמשת לשליחת Broadcast לכל הרכיבים בסגמנט המקומי." },
+  { q: "מהי כתובת ה-Broadcast הכללית של סגמנט ברמת IPv4 (Limited Broadcast)?", opts: ["0.0.0.0", "255.255.255.255", "127.0.0.1", "192.168.1.255"], correct: 1, explain: "255.255.255.255 משמשת לשליחת Broadcast לכל הרכיבים בסגמנט המקומי." },
   { q: "איזה מהפרוטוקולים הבאים פועל בשכבת האפליקציה (שכבה 7) ומשמש להעברת קבצים בפורט 21?", opts: ["HTTP", "DNS", "FTP", "DHCP"], correct: 2, explain: "FTP (File Transfer Protocol) משתמש בפורט 21 בשכבה 7." },
   { q: "איזה אוקטט בכתובת IP 10.50.60.70/8 מייצג את מזהה הרשת (Network ID)?", opts: ["האוקטט הראשון (10)", "שני האוקטטים הראשונים (10.50)", "שלושת האוקטטים הראשונים (10.50.60)", "כל האוקטטים"], correct: 0, explain: "בפרפיקס /8, האוקטט הראשון בלבד מוקצה למזהה הרשת." },
   { q: "מהו הערך העשרוני של הבינארי 00000001?", opts: ["0", "2", "128", "1"], correct: 3, explain: "רק הביט הימני ביותר (ערך 1) דלוק." },
-  { q: "באיזה מייצג מיוצגת כתובת MAC בדרך כלל במערכת ההפעלה?", opts: ["4 מספרים עשרוניים המופרדים בנקודות", "12 ספרות הקסדצימליות המופרדות במקפים או נקודתיים (כגון 00-11-22-33-44-55)", "סדרה של 32 ביטים בבינארית", "טקסט חופשי באנגלית"], correct: 1, explain: "כתובות MAC מיוצגות ב-Hex (בסיס 16) בזוגות תווים." },
-  { q: "איזו נתיב מייצג הרשום 0.0.0.0/0 בטבלת ניתוב של נתב?", opts: ["נתיב ברירת מחדל (Default Route) עבור כל יעד שאינו מופיע מפורשות בטבלה", "נתיב לשרת המקומי", "נתיב חסום בלבד", "כתובת ה-Loopback"], correct: 0, explain: "0.0.0.0/0 מייצג את ה-Default Route להעברת תעבורה שאין לה התאמה ספציפית בטבלה." }
+  { q: "באיזה פורמט מיוצגת כתובת MAC בדרך כלל במערכת ההפעלה?", opts: ["4 מספרים עשרוניים המופרדים בנקודות", "12 ספרות הקסדצימליות המופרדות במקפים או נקודתיים (כגון 00-11-22-33-44-55)", "סדרה של 32 ביטים בבינארית", "טקסט חופשי באנגלית"], correct: 1, explain: "כתובות MAC מיוצגות ב-Hex (בסיס 16) בזוגות תווים." },
+  { q: "איזה נתיב מייצגת הרשומה 0.0.0.0/0 בטבלת ניתוב של נתב?", opts: ["נתיב ברירת מחדל (Default Route) עבור כל יעד שאינו מופיע מפורשות בטבלה", "נתיב לשרת המקומי", "נתיב חסום בלבד", "כתובת ה-Loopback"], correct: 0, explain: "0.0.0.0/0 מייצג את ה-Default Route להעברת תעבורה שאין לה התאמה ספציפית בטבלה." }
 ];
 
 let userAnswers = {};
+let isSubmitted = false;
+let isTeacherMode = false;
+let isSyncing = false;
+let lastSubmissionPayload = null;
 
 function shuffleArray(array) {
   for (let i = array.length - 1; i > 0; i--) {
@@ -445,90 +477,184 @@ function shuffleArray(array) {
   }
 }
 
-function renderQuiz(){
+function shuffleQuestionOptions(item) {
+  const indexed = item.opts.map((text, idx) => ({ text, isCorrect: idx === item.correct }));
+  shuffleArray(indexed);
+  item.opts = indexed.map((entry) => entry.text);
+  item.correct = indexed.findIndex((entry) => entry.isCorrect);
+}
+
+function updateDynamicCounts() {
+  const total = quizData.length;
+  const progressTitle = document.getElementById("progressTitle");
+  if (progressTitle) {
+    progressTitle.textContent = `📝 מבדק בנושא כתובת IP וכתובת MAC (${total} שאלות)`;
+  }
+  const quizHeading = document.getElementById("quizHeading");
+  if (quizHeading) {
+    quizHeading.textContent = `ענה על כל ${total} השאלות:`;
+  }
+}
+
+function renderQuiz() {
   shuffleArray(quizData);
+  quizData.forEach(shuffleQuestionOptions);
+  updateDynamicCounts();
 
   const container = document.getElementById("quizContainer");
-  if(!container) return;
-  container.innerHTML = "";
-  quizData.forEach((item, qi)=>{
+  if (!container) return;
+  container.textContent = "";
+
+  quizData.forEach((item, qi) => {
     const qDiv = document.createElement("div");
     qDiv.className = "quiz-q";
     qDiv.id = "quiz-q-" + qi;
-    
-    let html = `<div class='quiz-q-num'>שאלה ${qi+1} מתוך ${quizData.length}</div><div class='quiz-q-text'>${qi+1}. ${item.q}</div>`;
-    let optsDiv = document.createElement("div");
+    qDiv.setAttribute("role", "group");
+    qDiv.setAttribute("aria-labelledby", "quiz-q-text-" + qi);
+
+    const qNumDiv = document.createElement("div");
+    qNumDiv.className = "quiz-q-num";
+    qNumDiv.textContent = `שאלה ${qi + 1} מתוך ${quizData.length}`;
+    qDiv.appendChild(qNumDiv);
+
+    const qTextDiv = document.createElement("div");
+    qTextDiv.className = "quiz-q-text";
+    qTextDiv.id = "quiz-q-text-" + qi;
+    qTextDiv.textContent = `${qi + 1}. ${item.q}`;
+    qDiv.appendChild(qTextDiv);
+
+    const optsDiv = document.createElement("div");
     optsDiv.className = "quiz-opts";
-    
-    item.opts.forEach((opt, oi)=>{
-      const b = document.createElement("div");
+
+    item.opts.forEach((opt, oi) => {
+      const b = document.createElement("button");
+      b.type = "button";
       b.className = "quiz-opt";
-      b.innerHTML = `<span style="display:inline-block; width:100%; text-align:right;">${opt}</span>`;
-      b.onclick = ()=>selectOption(qi, oi);
+      b.setAttribute("aria-pressed", "false");
+      b.textContent = opt;
+      b.addEventListener("click", () => selectOption(qi, oi));
       optsDiv.appendChild(b);
     });
-    
-    qDiv.innerHTML = html;
+
     qDiv.appendChild(optsDiv);
-    
+
     const explainDiv = document.createElement("div");
     explainDiv.className = "quiz-explain";
     explainDiv.id = "explain-" + qi;
     explainDiv.textContent = item.explain;
     qDiv.appendChild(explainDiv);
-    
+
     container.appendChild(qDiv);
   });
+
   renderStepsBar();
 }
 
-function selectOption(qi, oi){
+function selectOption(qi, oi) {
+  if (isSubmitted || isTeacherMode) return;
   userAnswers[qi] = oi;
+  const qCard = document.getElementById("quiz-q-" + qi);
+  if (qCard) qCard.classList.remove("unanswered");
+
   const opts = document.querySelectorAll("#quiz-q-" + qi + " .quiz-opt");
-  opts.forEach((el, i)=>{
-    if(i === oi){
-      el.classList.add("selected");
-    } else {
-      el.classList.remove("selected");
-    }
+  opts.forEach((el, i) => {
+    const isSelected = i === oi;
+    el.classList.toggle("selected", isSelected);
+    el.setAttribute("aria-pressed", String(isSelected));
   });
   renderStepsBar();
 }
 
-function renderStepsBar(){
+function renderStepsBar() {
   const bar = document.getElementById("stepsBar");
-  if(!bar) return;
-  bar.innerHTML = "";
+  if (!bar) return;
+  bar.textContent = "";
   const total = quizData.length;
   const answeredCount = Object.keys(userAnswers).length;
-  
-  for(let i=0; i<total; i++){
+
+  for (let i = 0; i < total; i++) {
     const d = document.createElement("div");
     d.className = "step" + (userAnswers[i] !== undefined ? " done" : "");
     bar.appendChild(d);
   }
-  document.getElementById("progressPct").textContent = `${answeredCount}/${total}`;
+  const pctEl = document.getElementById("progressPct");
+  if (pctEl) pctEl.textContent = `${answeredCount}/${total}`;
 }
 
-async function submitQuiz(){
-  const studentName = document.getElementById("studentName").value.trim();
-  if(!studentName){
-    alert("אנא הזן את שמך המלא בראש הדף לפני הגשת המבדק!");
-    document.getElementById("studentName").focus();
+function lockQuizControls() {
+  document.querySelectorAll(".quiz-opt").forEach((el) => {
+    el.classList.add("disabled");
+    el.disabled = true;
+  });
+  const nameInput = document.getElementById("studentName");
+  if (nameInput) nameInput.disabled = true;
+}
+
+function submitQuiz() {
+  if (isTeacherMode) {
+    alert("לא ניתן להגיש מבדק במצב תצוגת מורה.");
     return;
   }
-  
+  if (isSubmitted) return;
+
+  const nameInput = document.getElementById("studentName");
+  const studentName = nameInput.value.trim();
+  if (!studentName) {
+    alert("אנא הזן את שמך המלא בראש הדף לפני הגשת המבדק!");
+    nameInput.focus();
+    return;
+  }
+
+  const unansweredIndices = [];
+  for (let i = 0; i < quizData.length; i++) {
+    if (userAnswers[i] === undefined) unansweredIndices.push(i);
+  }
+
+  if (unansweredIndices.length === quizData.length) {
+    alert("טרם ענית על אף שאלה. אנא השב על השאלות לפני ההגשה!");
+    const firstCard = document.getElementById("quiz-q-0");
+    if (firstCard) firstCard.scrollIntoView({ behavior: "smooth", block: "center" });
+    return;
+  }
+
+  if (unansweredIndices.length > 0) {
+    const sample = unansweredIndices.slice(0, 8).map((i) => i + 1).join(", ");
+    const suffix = unansweredIndices.length > 8 ? "..." : "";
+    const proceed = confirm(
+      `נותרו ${unansweredIndices.length} שאלות ללא מענה (שאלות: ${sample}${suffix}).\nהאם להגיש את המבדק בכל זאת?\nלחץ "ביטול" כדי לחזור ולהשלים.`
+    );
+    if (!proceed) {
+      unansweredIndices.forEach((i) => {
+        const card = document.getElementById("quiz-q-" + i);
+        if (card) card.classList.add("unanswered");
+      });
+      const firstUnanswered = document.getElementById("quiz-q-" + unansweredIndices[0]);
+      if (firstUnanswered) firstUnanswered.scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+  }
+
+  isSubmitted = true;
+  document.querySelectorAll(".quiz-q.unanswered").forEach((el) => el.classList.remove("unanswered"));
+  lockQuizControls();
+
+  const submitBtn = document.getElementById("submitBtn");
+  if (submitBtn) {
+    submitBtn.disabled = true;
+    submitBtn.textContent = "המבדק הוגש ✔";
+  }
+
   let correctCount = 0;
-  quizData.forEach((item, qi)=>{
+  quizData.forEach((item, qi) => {
     const selected = userAnswers[qi];
     const opts = document.querySelectorAll("#quiz-q-" + qi + " .quiz-opt");
-    opts.forEach((el, i)=>{
-      el.classList.add("disabled");
-      if(i === item.correct) el.classList.add("correct");
-      if(selected === i && selected !== item.correct) el.classList.add("wrong");
+    opts.forEach((el, i) => {
+      if (i === item.correct) el.classList.add("correct");
+      if (selected === i && selected !== item.correct) el.classList.add("wrong");
     });
-    document.getElementById("explain-"+qi).classList.add("show");
-    if(selected === item.correct) correctCount++;
+    const explainEl = document.getElementById("explain-" + qi);
+    if (explainEl) explainEl.classList.add("show");
+    if (selected === item.correct) correctCount++;
   });
 
   const finalScore = Math.round((correctCount / quizData.length) * 100);
@@ -536,46 +662,96 @@ async function submitQuiz(){
   document.getElementById("scoreTitle").textContent = `כל הכבוד ${studentName}! הציון הסופי שלך: ${finalScore}`;
   document.getElementById("scoreText").textContent = `ענית נכון על ${correctCount} מתוך ${quizData.length} שאלות (${finalScore}%).`;
   box.classList.add("show");
-  box.scrollIntoView({ behavior: 'smooth' });
+  box.scrollIntoView({ behavior: "smooth" });
 
-  syncToGoogleSheet(studentName, finalScore, correctCount, quizData.length);
+  lastSubmissionPayload = {
+    studentName: studentName,
+    score: finalScore,
+    correctAnswers: correctCount,
+    totalQuestions: quizData.length,
+    timestamp: new Date().toLocaleString("he-IL")
+  };
+  syncToGoogleSheet(lastSubmissionPayload);
 }
 
-function syncToGoogleSheet(name, score, correct, total){
+function syncToGoogleSheet(payload) {
+  if (isSyncing) return;
+  isSyncing = true;
+
   const syncStatus = document.getElementById("syncStatus");
-  syncStatus.textContent = "שולח ציון לגליון המורה...";
-  const payload = { studentName: name, score: score, correctAnswers: correct, totalQuestions: total, timestamp: new Date().toLocaleString('he-IL') };
+  const retryBtn = document.getElementById("retrySyncBtn");
+  if (retryBtn) retryBtn.classList.remove("show");
+  syncStatus.classList.remove("text-red-600", "text-emerald-700");
+  syncStatus.classList.add("text-blue-700");
+  syncStatus.textContent = "שולח ציון לגיליון המורה...";
+
   fetch(GOOGLE_SHEET_WEBHOOK_URL, {
-    method: "POST", mode: "no-cors", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload)
-  }).then(() => {
-    syncStatus.textContent = "✔ הציון נרשם בהצלחה בגליון האלקטרוני של המורה!";
+    method: "POST",
+    mode: "no-cors",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify(payload)
+  }).then((res) => {
+    syncStatus.classList.remove("text-blue-700", "text-red-600");
+    if (res && res.type === "opaque") {
+      syncStatus.classList.add("text-emerald-700");
+      syncStatus.textContent = "בקשת שמירת הציון נשלחה לגיליון המורה (עקב מגבלות דפדפן, לא ניתן לאמת קבלה אוטומטית מהשרת).";
+    } else if (res && res.ok) {
+      syncStatus.classList.add("text-emerald-700");
+      syncStatus.textContent = "✔ הציון נרשם בהצלחה בגיליון האלקטרוני של המורה!";
+    } else {
+      throw new Error("Server response not ok");
+    }
   }).catch(() => {
-    syncStatus.textContent = "הציון מוצג לפניך.";
+    syncStatus.classList.remove("text-blue-700", "text-emerald-700");
+    syncStatus.classList.add("text-red-600");
+    syncStatus.textContent = "⚠ לא ניתן היה לשלוח את הציון לגיליון (תקלת רשת). ניתן לצלם מסך או לנסות שוב.";
+    if (retryBtn) retryBtn.classList.add("show");
+  }).finally(() => {
+    isSyncing = false;
   });
+}
+
+function retrySync() {
+  if (!lastSubmissionPayload) return;
+  syncToGoogleSheet(lastSubmissionPayload);
 }
 
 function unlockTeacherAnswers() {
   const pwd = prompt("הזן סיסמת מורה לצפייה בתשובות הנכונות:");
   if (pwd === "sahar") {
+    isTeacherMode = true;
+    lockQuizControls();
+
+    const submitBtn = document.getElementById("submitBtn");
+    if (submitBtn && !isSubmitted) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = "מצב תצוגת מורה — ההגשה נעולה";
+    }
+
+    const banner = document.getElementById("teacherBanner");
+    if (banner) banner.classList.add("show");
+
     quizData.forEach((item, qi) => {
-      userAnswers[qi] = item.correct;
       const opts = document.querySelectorAll("#quiz-q-" + qi + " .quiz-opt");
       opts.forEach((el, i) => {
-        el.classList.add("disabled");
         if (i === item.correct) el.classList.add("correct");
       });
-      document.getElementById("explain-" + qi).classList.add("show");
+      const explainEl = document.getElementById("explain-" + qi);
+      if (explainEl) explainEl.classList.add("show");
     });
-    renderStepsBar();
   } else if (pwd !== null) {
     alert("סיסמה שגויה!");
   }
 }
 
 function openTrackingSheet() {
-  const pwd = prompt("הזן סיסמת מורה לצפייה בגליון המעקב:");
+  const pwd = prompt("הזן סיסמת מורה לצפייה בגיליון המעקב:");
   if (pwd === "sahar") {
-    window.open("https://docs.google.com/spreadsheets/d/1292ubxoH-r6-cytXRR0Dpi_7-vETixehBBRkkQ55-d0/edit?usp=drivesdk", "_blank");
+    window.open(
+      "https://docs.google.com/spreadsheets/d/1292ubxoH-r6-cytXRR0Dpi_7-vETixehBBRkkQ55-d0/edit?usp=drivesdk",
+      "_blank",
+      "noopener,noreferrer"
+    );
   } else if (pwd !== null) {
     alert("סיסמה שגויה!");
   }
