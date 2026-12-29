@@ -3,202 +3,42 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<base target="_blank">
 <title>מבדק בנושא כתובת IP וכתובת MAC | המורה: סהר</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&family=Rubik:wght@600;700;800;900&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
 <script src="https://cdn.tailwindcss.com"></script>
 <style>
-:root{
-  --bg:#F5EFE0;
-  --panel:#FFFDF7;
-  --panel2:#EFE6D5;
-  --border:#D8CDA8;
-  --text:#1F2937; --muted:#4B5563; --muted2:#6B7280;
-  --stick:#1D4ED8;
-  --ok:#059669; --bad:#DC2626;
-  --radius:16px;
-  --radius-md:12px;
-  --soft-blue: #eff6ff;
-  --primary-blue: #2563eb;
-}
+:root{ --bg:#F5EFE0; --panel:#FFFDF7; --panel2:#EFE6D5; --border:#D8CDA8; --text:#1F2937; --muted:#4B5563; --muted2:#6B7280; --stick:#1D4ED8; --ok:#059669; --bad:#DC2626; --radius:16px; --radius-md:12px; --soft-blue:#eff6ff; --primary-blue:#2563eb; }
 *{box-sizing:border-box;}
-body{
-  margin:0; background:var(--bg); color:var(--text);
-  font-family:'Heebo', sans-serif; line-height:1.7;
-  padding-bottom:140px; font-size: 18px;
-}
-
+body{ margin:0; background:var(--bg); color:var(--text); font-family:'Heebo', sans-serif; line-height:1.7; padding-bottom:140px; font-size:18px; direction:rtl; }
+/* ============ BIDI HELPERS ============ */
+.bidi-ltr, .eng, span[dir="ltr"], bdi[dir="ltr"] { direction:ltr; unicode-bidi:isolate; }
+.code-block, pre { font-family:'Fira Code', monospace; direction:ltr; text-align:start; display:block; unicode-bidi:isolate; }
+code, .mono, .bidi-code { font-family:'Fira Code', monospace; direction:ltr; unicode-bidi:isolate; }
+.bidi-code { font-size:0.92em; font-weight:500; }
 /* ============ TOP NAV ============ */
-.top-nav {
-  max-width: 1150px;
-  margin: 15px auto 10px;
-  padding: 0 24px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-
-.subject-badge {
-  background: #e0f2fe;
-  color: #0369a1;
-  padding: 8px 18px;
-  border-radius: 30px;
-  font-family: 'Rubik', sans-serif;
-  font-weight: 800;
-  font-size: 14px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  box-shadow: 0 2px 6px rgba(3, 105, 161, 0.1);
-}
-
-.nav-left-group {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-
-.excel-btn {
-  background: #10b981;
-  color: white;
-  padding: 8px 18px;
-  border-radius: 30px;
-  font-family: 'Rubik', sans-serif;
-  font-weight: 800;
-  font-size: 14px;
-  text-decoration: none;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  box-shadow: 0 2px 8px rgba(16, 185, 129, 0.25);
-  transition: all 0.2s ease;
-}
-
-.excel-btn:hover {
-  background: #059669;
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.35);
-}
-
-.list-btn {
-  background: #6366f1;
-  color: white;
-  padding: 8px 18px;
-  border-radius: 30px;
-  font-family: 'Rubik', sans-serif;
-  font-weight: 800;
-  font-size: 14px;
-  text-decoration: none;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  box-shadow: 0 2px 8px rgba(99, 102, 241, 0.25);
-  transition: all 0.2s ease;
-}
-
-.list-btn:hover {
-  background: #4f46e5;
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.35);
-}
-
-.brand-badge {
-  background: var(--stick);
-  color: white;
-  padding: 8px 18px;
-  border-radius: 30px;
-  font-family: 'Rubik', sans-serif;
-  font-weight: 800;
-  font-size: 14px;
-}
-
+.top-nav { max-width:1150px; margin:15px auto 10px; padding:0 24px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+.subject-badge { background:#e0f2fe; color:#0369a1; padding:8px 18px; border-radius:30px; font-family:'Rubik', sans-serif; font-weight:800; font-size:14px; display:flex; align-items:center; gap:8px; box-shadow:0 2px 6px rgba(3, 105, 161, 0.1); }
+.nav-left-group { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.excel-btn { background:#10b981; color:white; padding:8px 18px; border-radius:30px; font-family:'Rubik', sans-serif; font-weight:800; font-size:14px; text-decoration:none; display:flex; align-items:center; gap:6px; box-shadow:0 2px 8px rgba(16, 185, 129, 0.25); transition:all 0.2s ease; }
+.excel-btn:hover { background:#059669; transform:translateY(-2px); box-shadow:0 4px 12px rgba(16, 185, 129, 0.35); }
+.list-btn { background:#6366f1; color:white; padding:8px 18px; border-radius:30px; font-family:'Rubik', sans-serif; font-weight:800; font-size:14px; text-decoration:none; display:flex; align-items:center; gap:6px; box-shadow:0 2px 8px rgba(99, 102, 241, 0.25); transition:all 0.2s ease; }
+.list-btn:hover { background:#4f46e5; transform:translateY(-2px); box-shadow:0 4px 12px rgba(99, 102, 241, 0.35); }
+.brand-badge { background:var(--stick); color:white; padding:8px 18px; border-radius:30px; font-family:'Rubik', sans-serif; font-weight:800; font-size:14px; }
 /* ============ HELPER DROPDOWN ============ */
-.dropdown {
-  position: relative;
-  display: inline-block;
-}
-
-.dropbtn {
-  background: linear-gradient(135deg, #10b981, #059669);
-  color: white;
-  border: none;
-  padding: 8px 18px;
-  border-radius: 30px;
-  font-family: 'Rubik', sans-serif;
-  font-weight: 800;
-  font-size: 14px;
-  cursor: pointer;
-  box-shadow: 0 2px 8px rgba(16, 185, 129, 0.25);
-  transition: transform 0.2s ease;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.dropbtn:hover {
-  transform: translateY(-2px);
-}
-
-.dropdown-content {
-  display: none;
-  position: absolute;
-  top: 100%;
-  margin-top: 6px;
-  right: 0;
-  background-color: #ffffff;
-  min-width: 200px;
-  box-shadow: 0px 10px 25px rgba(0,0,0,0.15);
-  border-radius: var(--radius-md);
-  border: 1px solid var(--border);
-  z-index: 100;
-  overflow: hidden;
-}
-
-.dropdown.open .dropdown-content {
-  display: block;
-}
-
-.dropdown-content a {
-  color: var(--text);
-  padding: 12px 16px;
-  text-decoration: none;
-  display: block;
-  font-family: 'Rubik', sans-serif;
-  font-weight: 700;
-  font-size: 14px;
-  transition: background 0.2s ease;
-  border-bottom: 1px solid #f1f5f9;
-  cursor: pointer;
-}
-
-.dropdown-content a:last-child {
-  border-bottom: none;
-}
-
-.dropdown-content a:hover {
-  background-color: var(--soft-blue);
-  color: var(--primary-blue);
-}
-
-.code-block, pre {
-  font-family: 'Fira Code', monospace;
-  direction: ltr;
-  text-align: left;
-  display: block;
-  unicode-bidi: isolate;
-}
-code, .eng, .mono, span[dir="ltr"] {
-  font-family: 'Fira Code', monospace;
-  direction: ltr;
-  unicode-bidi: isolate;
-}
+.dropdown { position:relative; display:inline-block; }
+.dropbtn { background:linear-gradient(135deg, #10b981, #059669); color:white; border:none; padding:8px 18px; border-radius:30px; font-family:'Rubik', sans-serif; font-weight:800; font-size:14px; cursor:pointer; box-shadow:0 2px 8px rgba(16, 185, 129, 0.25); transition:transform 0.2s ease; display:flex; align-items:center; gap:6px; }
+.dropbtn:hover { transform:translateY(-2px); }
+.dropdown-content { display:none; position:absolute; top:100%; margin-top:6px; inset-inline-start:0; background-color:#ffffff; min-width:200px; max-width:calc(100vw - 32px); box-shadow:0 10px 25px rgba(0,0,0,0.15); border-radius:var(--radius-md); border:1px solid var(--border); z-index:100; overflow:hidden; }
+.dropdown.open .dropdown-content { display:block; }
+.dropdown-content a { color:var(--text); padding:12px 16px; text-decoration:none; display:block; text-align:start; font-family:'Rubik', sans-serif; font-weight:700; font-size:14px; transition:background 0.2s ease; border-bottom:1px solid #f1f5f9; cursor:pointer; }
+.dropdown-content a:last-child { border-bottom:none; }
+.dropdown-content a:hover { background-color:var(--soft-blue); color:var(--primary-blue); }
 .wrap{max-width:1150px; margin:0 auto; padding:0 24px;}
 h1,h2,h3{font-weight:700; margin:0 0 10px;}
-p{margin:0 0 14px; color:var(--muted); font-size: 18px;}
+p{margin:0 0 14px; color:var(--muted); font-size:18px;}
 .progressbar{position:sticky; top:0; z-index:40; background:rgba(245,239,224,0.95); backdrop-filter:blur(8px); border-bottom:2px solid var(--border); padding:16px 24px;}
 .progressbar-inner{max-width:1150px; margin:0 auto; display:flex; align-items:center; gap:16px;}
 .progressbar-title{font-weight:700; font-size:18px; white-space:nowrap; color:var(--text);}
@@ -208,70 +48,41 @@ p{margin:0 0 14px; color:var(--muted); font-size: 18px;}
 .progress-pct{font-size:15px; color:var(--muted); font-family:'Fira Code',monospace; font-weight:bold; white-space:nowrap; direction:ltr; unicode-bidi:isolate;}
 header.hero{padding:40px 0 30px; border-bottom:2px solid var(--border);}
 .hero-content{display:flex; align-items:center; justify-content:space-between; gap:28px;}
-.crazy-avatar{
-  width:120px; height:120px; border-radius:50%;
-  border:4px solid var(--stick);
-  box-shadow:0 0 25px rgba(29,78,216,0.3);
-  object-fit:cover; flex-shrink:0;
-  animation:crazySpin 8s linear infinite;
-}
-@keyframes crazySpin {
-  0% { transform: rotate(0deg) scale(1); }
-  50% { transform: rotate(180deg) scale(1.08); }
-  100% { transform: rotate(360deg) scale(1); }
-}
-@media(max-width:720px){
-  .hero-content{flex-direction:column-reverse; align-items:flex-start;}
-  .crazy-avatar{width:85px; height:85px;}
-  .top-nav { flex-direction: column; align-items: stretch; }
-  .nav-left-group { justify-content: center; }
-  .subject-badge { justify-content: center; }
-}
-.eyebrow{display:inline-block; font-family:'Fira Code',monospace; font-size:14px; letter-spacing:1px; color:var(--stick); background:rgba(29,78,216,0.12); border:1px solid rgba(29,78,216,0.3); padding:6px 16px; border-radius:20px; margin-bottom:14px; direction:ltr; font-weight:600;}
+.crazy-avatar{ width:120px; height:120px; border-radius:50%; border:4px solid var(--stick); box-shadow:0 0 25px rgba(29,78,216,0.3); object-fit:cover; flex-shrink:0; animation:crazySpin 8s linear infinite; }
+@keyframes crazySpin { 0% { transform:rotate(0deg) scale(1); } 50% { transform:rotate(180deg) scale(1.08); } 100% { transform:rotate(360deg) scale(1); } }
+@media(max-width:720px){ .hero-content{flex-direction:column-reverse; align-items:flex-start;} .crazy-avatar{width:85px; height:85px;} .top-nav { flex-direction:column; align-items:stretch; } .nav-left-group { justify-content:center; } .subject-badge { justify-content:center; } .progressbar-title{white-space:normal; font-size:15px;} }
+.eyebrow{display:inline-block; font-family:'Fira Code',monospace; font-size:14px; letter-spacing:1px; color:var(--stick); background:rgba(29,78,216,0.12); border:1px solid rgba(29,78,216,0.3); padding:6px 16px; border-radius:20px; margin-bottom:14px; direction:ltr; unicode-bidi:isolate; font-weight:600;}
 h1.title{font-size:40px; margin-bottom:12px; color:var(--text);}
-h1.title b{color:var(--stick); font-weight: inherit;}
-.student-card {
-  background: var(--panel);
-  border: 2px solid var(--border);
-  border-radius: var(--radius);
-  padding: 24px;
-  margin-top: 25px;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.03);
-}
-.teacher-note {
-  background: #FEF3C7;
-  border-right: 5px solid #F59E0B;
-  padding: 16px 20px;
-  border-radius: 12px;
-  margin-bottom: 20px;
-  font-size: 17px;
-  color: #78350F;
-}
+h1.title b{color:var(--stick); font-weight:inherit;}
+.student-card { background:var(--panel); border:2px solid var(--border); border-radius:var(--radius); padding:24px; margin-top:25px; box-shadow:0 4px 12px rgba(0,0,0,0.03); }
+.teacher-note { background:#FEF3C7; border-inline-start:5px solid #F59E0B; padding:16px 20px; border-radius:12px; margin-bottom:20px; font-size:17px; color:#78350F; text-align:start; }
 section{padding:40px 0;}
 .quiz-q{background:var(--panel); border:2px solid var(--border); border-radius:var(--radius); padding:26px; margin-bottom:22px; box-shadow:0 3px 10px rgba(0,0,0,0.03);}
-.quiz-q-num{font-family:'Heebo',sans-serif; color:var(--muted2); font-size:14px; margin-bottom:6px; direction:rtl; text-align:right; font-weight:600;}
-.quiz-q-text { font-size: 19px; font-weight: 700; color: var(--text); }
+.quiz-q-num{font-family:'Heebo',sans-serif; color:var(--muted2); font-size:14px; margin-bottom:6px; direction:rtl; text-align:start; font-weight:600;}
+.quiz-q-text { font-size:19px; font-weight:700; color:var(--text); text-align:start; }
 .quiz-opts{display:flex; flex-direction:column; gap:10px; margin-top:14px;}
-.quiz-opt{display:block; width:100%; font-family:inherit; color:var(--text); background:var(--panel2); border:2px solid var(--border); border-radius:10px; padding:14px 18px; cursor:pointer; text-align:right; font-size:17px; font-weight:500; transition:all 0.15s;}
+.quiz-opt{display:block; width:100%; font-family:inherit; color:var(--text); background:var(--panel2); border:2px solid var(--border); border-radius:10px; padding:14px 18px; cursor:pointer; text-align:start; font-size:17px; font-weight:500; transition:all 0.15s;}
 .quiz-opt:focus-visible{outline:3px solid var(--stick); outline-offset:2px;}
 .quiz-opt:hover{border-color:var(--stick); background:#E6DCC8;}
 .quiz-opt.selected{border-color:var(--stick); background:rgba(29,78,216,0.12); font-weight:700;}
 .quiz-opt.correct{background:rgba(5,150,105,0.15) !important; border-color:var(--ok) !important; color:var(--ok) !important; font-weight:700;}
 .quiz-opt.wrong{background:rgba(220,38,38,0.15) !important; border-color:var(--bad) !important; color:var(--bad) !important; font-weight:700;}
 .quiz-opt.disabled, .quiz-opt:disabled{pointer-events:none; cursor:default;}
-.quiz-explain{margin-top:14px; padding:14px; background:var(--panel2); border-radius:10px; font-size:16px; display:none; border-right:4px solid var(--stick); direction: rtl; text-align: right;}
+.quiz-explain{margin-top:14px; padding:14px; background:var(--panel2); border-radius:10px; font-size:16px; display:none; border-inline-start:4px solid var(--stick); direction:rtl; text-align:start;}
 .quiz-explain.show{display:block;}
 button.btn{background:var(--stick); color:#FFFFFF; border:none; border-radius:10px; padding:14px 28px; font-family:'Heebo', sans-serif; font-weight:700; font-size:18px; cursor:pointer; transition:transform .1s, opacity .15s;}
 button.btn:hover{opacity:0.9;}
 button.btn:active{transform:scale(0.97);}
 button.btn:disabled{opacity:0.55; cursor:not-allowed; transform:none;}
 button.btn:focus-visible{outline:3px solid var(--stick); outline-offset:2px;}
-button.btn.teacher{background: linear-gradient(135deg, #10B981 0%, #059669 100%); color: #FFF;}
-button.btn.track{background: linear-gradient(135deg, #6366F1 0%, #4F46E5 100%); color: #FFF;}
+button.btn.teacher{background:linear-gradient(135deg, #10B981 0%, #059669 100%); color:#FFF;}
+button.btn.track{background:linear-gradient(135deg, #6366F1 0%, #4F46E5 100%); color:#FFF;}
 .completion{text-align:center; padding:40px 24px; background:var(--panel); border:3px solid var(--ok); border-radius:var(--radius); display:none; margin-top:30px;}
 .completion.show{display:block;}
-.teacher-banner{display:none; background:#ECFDF5; border:2px solid var(--ok); color:#065F46; border-radius:12px; padding:14px 18px; margin-bottom:20px; font-weight:700; text-align:center;}
-.teacher-banner.show{display:block;}
+.teacher-banner, .tracking-link-box{display:none; background:#ECFDF5; border:2px solid var(--ok); color:#065F46; border-radius:12px; padding:14px 18px; margin-bottom:20px; font-weight:700; text-align:center;}
+.tracking-link-box{background:#EEF2FF; border-color:#6366F1; color:#312E81;}
+.teacher-banner.show, .tracking-link-box.show{display:block;}
+.tracking-inline-link{color:#4338CA; text-decoration:underline; font-weight:800;}
 .retry-btn{margin-top:14px; display:none;}
 .retry-btn.show{display:inline-block;}
 .quiz-q.unanswered{border-color:#F59E0B; box-shadow:0 0 0 3px rgba(245,158,11,0.2);}
@@ -279,119 +90,163 @@ button.btn.track{background: linear-gradient(135deg, #6366F1 0%, #4F46E5 100%); 
 </style>
 </head>
 <body>
-
 <!-- TOP NAV HEADER -->
 <div class="top-nav">
-  <div class="subject-badge">
-    יא'7 לומדים תקשוב עם המורה סהר
-  </div>
+  <div class="subject-badge">יא'7 לומדים תקשוב עם המורה סהר</div>
   <div class="nav-left-group">
-    <a href="https://docs.google.com/spreadsheets/d/1ST6yqMkaGEGbKd9-IFwuNWK5Fewitiih/edit?usp=drivesdk&ouid=113437576564980980412&rtpof=true&sd=true" target="_blank" rel="noopener noreferrer" class="excel-btn">
-      📊 ריכוז ביצוע
-    </a>
-    <a href="https://docs.google.com/document/d/1TNAnlonm6WxNSVHAA96XAHQkzIqjSEbTV9d93PFJvbs/edit?usp=sharing" target="_blank" rel="noopener noreferrer" class="list-btn">
-      📋 רשימה
-    </a>
-
-    <!-- תפריט דפי עזר נפתח (בלשונית חדשה לעקיפת חסימות Sites) -->
+    <a href="https://docs.google.com/spreadsheets/d/1ST6yqMkaGEGbKd9-IFwuNWK5Fewitiih/edit?usp=drivesdk&ouid=113437576564980980412&rtpof=true&sd=true" target="_blank" rel="noopener noreferrer" class="excel-btn">📊 ריכוז ביצוע</a>
+    <a href="https://docs.google.com/document/d/1TNAnlonm6WxNSVHAA96XAHQkzIqjSEbTV9d93PFJvbs/edit?usp=sharing" target="_blank" rel="noopener noreferrer" class="list-btn">📋 רשימה</a>
     <div class="dropdown" id="helpDropdown">
-      <button type="button" class="dropbtn" id="helpDropBtn" aria-expanded="false" aria-haspopup="true" onclick="toggleDropdown(event)">📄 דפי עזר ▼</button>
+      <button type="button" class="dropbtn" id="helpDropBtn" aria-expanded="false" aria-haspopup="true" onclick="toggleDropdown(event)"><span>📄 דפי עזר</span><span aria-hidden="true">▼</span></button>
       <div class="dropdown-content">
         <a href="https://drive.google.com/file/d/1ZcMIy8SjhM5IJo0bRwc49oRre2TIzQQi/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">📄 דפי עזר כלליים</a>
         <a href="https://drive.google.com/file/d/1FsoHiyyFYIElgTkhWrbIuExRMT-EQ5da/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">🔢 דפי המרות</a>
-        <a href="https://drive.google.com/file/d/1lNQFKlzG3_nNPnp5KbwJ_Qnd12SQOqvz/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">🌐 כתובות IP</a>
+        <a href="https://drive.google.com/file/d/1lNQFKlzG3_nNPnp5KbwJ_Qnd12SQOqvz/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">🌐 כתובות <bdi dir="ltr" class="bidi-ltr">IP</bdi></a>
       </div>
     </div>
-
-    <div class="brand-badge">
-      אקדמיית התקשוב
-    </div>
+    <div class="brand-badge">אקדמיית התקשוב</div>
   </div>
 </div>
 
 <div class="progressbar">
   <div class="progressbar-inner">
-    <div class="progressbar-title" id="progressTitle">📝 מבדק בנושא כתובת IP וכתובת MAC (51 שאלות)</div>
+    <div class="progressbar-title" id="progressTitle">📝 מבדק בנושא כתובת <bdi dir="ltr" class="bidi-ltr">IP</bdi> וכתובת <bdi dir="ltr" class="bidi-ltr">MAC</bdi> (51 שאלות)</div>
     <div class="steps" id="stepsBar"></div>
     <div class="progress-pct" id="progressPct" dir="ltr">0/51</div>
   </div>
 </div>
 
 <div class="wrap">
-<header class="hero">
-  <div class="hero-content">
-    <div class="hero-text">
-      <div class="eyebrow">Networking Fundamentals · Exam</div>
-      <h1 class="title">מבדק בנושא <b>כתובת IP וכתובת MAC</b></h1>
-      <p class="subtitle">הערכת ידע מקיפה בנושאי כתובות IPv4, מסכות רשת, מחלקות, כתובות מיוחדות, כתובות MAC, פרוטוקולי תקשורת ומודל שבע השכבות.</p>
+  <header class="hero">
+    <div class="hero-content">
+      <div class="hero-text">
+        <div class="eyebrow" dir="ltr">Networking Fundamentals · Exam</div>
+        <h1 class="title">מבדק בנושא <b>כתובת <bdi dir="ltr" class="bidi-ltr">IP</bdi> וכתובת <bdi dir="ltr" class="bidi-ltr">MAC</bdi></b></h1>
+        <p class="subtitle">הערכת ידע מקיפה בנושאי כתובות <bdi dir="ltr" class="bidi-ltr">IPv4</bdi>, מסכות רשת, מחלקות, כתובות מיוחדות, כתובות <bdi dir="ltr" class="bidi-ltr">MAC</bdi>, פרוטוקולי תקשורת ומודל שבע השכבות.</p>
+      </div>
+      <img src="https://lh3.googleusercontent.com/d/1fzqv93VKIW_VT8-e1HdJxBmbU2sFnwlb" alt="אווטר מסתובב" class="crazy-avatar">
     </div>
-    <img src="https://lh3.googleusercontent.com/d/1fzqv93VKIW_VT8-e1HdJxBmbU2sFnwlb" alt="אווטר מסתובב" class="crazy-avatar">
+    <div class="student-card">
+      <div class="teacher-note">
+        <b>🌴 אחרי חופשת סוכות אנו במסע לקראת הצלחה בבגרות -</b><br>
+        המורה <b>סהר</b> גאה בכם מאוד על הדרך, ההשקעה וההתמדה. על אף הקושי והאתגרים - למדתם והוכחתם רצינות, אז קחו נשימה עמוקה, השתמשו בדפי העזר בלבד, ובהצלחה במבדק!
+      </div>
+      <div class="flex flex-col sm:flex-row gap-4 items-center">
+        <label for="studentName" class="font-bold text-lg whitespace-nowrap">שם התלמיד/ה המלא:</label>
+        <input type="text" id="studentName" dir="rtl" placeholder="הכנס שם פרטי ומשפחה..." class="w-full p-3 border-2 border-slate-300 rounded-xl font-sans text-lg text-start outline-none focus:border-blue-600 bg-white">
+      </div>
+    </div>
+  </header>
+
+  <section id="quizSection">
+    <div class="flex justify-between items-center mb-6 flex-wrap gap-4">
+      <h2 class="text-2xl font-bold" id="quizHeading">ענה על כל 51 השאלות:</h2>
+      <div class="flex gap-3 flex-wrap">
+        <button type="button" id="trackBtn" class="btn track text-base" onclick="openTrackingSheet()">מעקב 📊</button>
+        <button type="button" id="teacherBtn" class="btn teacher text-base" onclick="unlockTeacherAnswers()">כניסת מורה 🎓</button>
+      </div>
+    </div>
+    <div class="tracking-link-box" id="trackingLinkBox" role="status" aria-live="polite"></div>
+    <div class="teacher-banner" id="teacherBanner" role="status">מצב תצוגת מורה פעיל — התשובות הנכונות וההסברים מוצגים, וכפתור ההגשה נעול כדי למנוע רישום ציון שגוי.</div>
+    <div id="quizContainer"></div>
+    <div style="text-align:center; margin-top:35px;">
+      <button type="button" id="submitBtn" class="btn" onclick="submitQuiz()" style="font-size:20px; padding:18px 40px;">הגש מבדק וסנכרן ציון 🚀</button>
+    </div>
+  </section>
+
+  <div class="completion" id="completionBox">
+    <h2 id="scoreTitle" class="text-3xl font-bold mb-2"></h2>
+    <p id="scoreText" class="text-xl text-slate-700 mb-4"></p>
+    <div id="syncStatus" class="text-base font-sans font-semibold text-blue-700" role="status" aria-live="polite"></div>
+    <button type="button" id="retrySyncBtn" class="btn retry-btn" onclick="retrySync()">נסה לשלוח שוב 🔄</button>
   </div>
 
-  <div class="student-card">
-    <div class="teacher-note">
-      <b>🌴 אחרי חופשת סוכות אנו במסע לקראת הצלחה בבגרות -</b><br>
-      המורה <b>סהר</b> גאה בכם מאוד על הדרך, ההשקעה וההתמדה. על אף הקושי והאתגרים - למדתם והוכחתם רצינות, אז קחו נשימה עמוקה, השתמשו בדפי העזר בלבד, ובהצלחה במבדק!
-    </div>
-
-    <div class="flex flex-col sm:flex-row gap-4 items-center">
-      <label for="studentName" class="font-bold text-lg whitespace-nowrap">שם התלמיד/ה המלא:</label>
-      <input type="text" id="studentName" placeholder="הכנס שם פרטי ומשפחה..." class="w-full p-3 border-2 border-slate-300 rounded-xl font-sans text-lg outline-none focus:border-blue-600 bg-white">
-    </div>
-  </div>
-</header>
-
-<section id="quizSection">
-<div class="flex justify-between items-center mb-6 flex-wrap gap-4">
-  <h2 class="text-2xl font-bold" id="quizHeading">ענה על כל 51 השאלות:</h2>
-  <div class="flex gap-3">
-    <button type="button" class="btn track text-base" onclick="openTrackingSheet()">מעקב 📊</button>
-    <button type="button" class="btn teacher text-base" onclick="unlockTeacherAnswers()">כניסת מורה 🎓</button>
-  </div>
-</div>
-<div class="teacher-banner" id="teacherBanner" role="status">מצב תצוגת מורה פעיל — התשובות הנכונות וההסברים מוצגים, וכפתור ההגשה נעול כדי למנוע רישום ציון שגוי.</div>
-<div id="quizContainer"></div>
-<div style="text-align:center; margin-top:35px;">
-  <button type="button" id="submitBtn" class="btn" onclick="submitQuiz()" style="font-size:20px; padding:18px 40px;">הגש מבדק וסנכרן ציון 🚀</button>
-</div>
-</section>
-
-<div class="completion" id="completionBox">
-  <h2 id="scoreTitle" class="text-3xl font-bold mb-2"></h2>
-  <p id="scoreText" class="text-xl text-slate-700 mb-4"></p>
-  <div id="syncStatus" class="text-base font-sans font-semibold text-blue-700" role="status" aria-live="polite"></div>
-  <button type="button" id="retrySyncBtn" class="btn retry-btn" onclick="retrySync()">נסה לשלוח שוב 🔄</button>
-</div>
-
-<div class="footer-note">מערכת מבדקים דיגיטלית — מורשת סהר 2026</div>
+  <div class="footer-note">מערכת מבדקים דיגיטלית — מורשת סהר 2026</div>
 </div>
 
 <script>
 const GOOGLE_SHEET_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbw6e-ScMwkXfTgyHtHerfqnQnRGBRSQmp40rHITm4lMpOsyoN80JppwQWFQp-qGmkja/exec";
 
+/* ============ BIDI SAFE TEXT RENDERER (RTL/LTR) ============ */
+const LTR_TOKEN_RE = /\d{1,3}(?:\.\d{1,3}){3}(?:\/\d{1,2})?\s*[-–]\s*\d{1,3}(?:\.\d{1,3}){3}(?:\/\d{1,2})?|\d+(?:\s*[+\-]\s*\d+)+\s*=\s*\d+|\b(?:\d{1,3}|x)(?:\.(?:\d{1,3}|x)){3}(?:\/\d{1,2})?|\b[0-9A-Fa-f]{2}(?:[:-][0-9A-Fa-f]{2}){5}\b|\/\d{1,2}\b|\b[01]{8}\b|\bwww\.[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b|\b\d{1,3}-\d{1,3}\b|\b\d{1,3}\.\d{1,3}(?:\.\d{1,3})?\b|(?:[0-9]+[A-Za-z-]*\s+)?[A-Za-z][A-Za-z0-9./+\-]*(?:\s*(?:[|,&:\/\-]\s*|\s+)(?!\d{1,3}\.\d{1,3})[A-Za-z0-9][A-Za-z0-9./+\-]*)*/g;
+const MONO_TOKEN_RE = /(\d+\.\d+|\/\d{1,2}$|^[01]{8}$|^[0-9A-Fa-f]{2}[:-][0-9A-Fa-f]{2}|^www\.|=|\+|\d{1,3}-\d{1,3})/;
+
+function appendBidiText(parent, text) {
+  const str = String(text);
+  LTR_TOKEN_RE.lastIndex = 0;
+  let pos = 0;
+  let match;
+  while ((match = LTR_TOKEN_RE.exec(str)) !== null) {
+    const start = match.index;
+    const end = LTR_TOKEN_RE.lastIndex;
+    let tok = match[0];
+    if (tok.startsWith("/") && start > 0 && /[A-Za-z0-9]/.test(str[start - 1])) {
+      continue;
+    }
+    if (start > pos) {
+      parent.appendChild(document.createTextNode(str.slice(pos, start)));
+    }
+    let trail = "";
+    while (tok.length > 0 && ".,:;!?-".includes(tok[tok.length - 1])) {
+      trail = tok[tok.length - 1] + trail;
+      tok = tok.slice(0, -1);
+    }
+    if (tok.length > 0) {
+      const bdi = document.createElement("bdi");
+      bdi.dir = "ltr";
+      bdi.className = MONO_TOKEN_RE.test(tok) ? "bidi-ltr bidi-code" : "bidi-ltr";
+      bdi.textContent = tok;
+      parent.appendChild(bdi);
+    }
+    if (trail) {
+      parent.appendChild(document.createTextNode(trail));
+    }
+    pos = end;
+  }
+  if (pos < str.length) {
+    parent.appendChild(document.createTextNode(str.slice(pos)));
+  }
+}
+
+function setBidiText(element, text) {
+  element.textContent = "";
+  appendBidiText(element, text);
+}
+
+/* ============ GAS ENVIRONMENT DETECTION ============ */
+function isGoogleAppsScript() {
+  return (
+    typeof google !== "undefined" &&
+    google.script &&
+    typeof google.script.run !== "undefined"
+  );
+}
+
 /* ============ DROPDOWN FUNCTIONS ============ */
 function setDropdownOpen(isOpen) {
-  const dropdown = document.getElementById('helpDropdown');
-  const btn = document.getElementById('helpDropBtn');
+  const dropdown = document.getElementById("helpDropdown");
+  const btn = document.getElementById("helpDropBtn");
   if (!dropdown) return;
-  dropdown.classList.toggle('open', isOpen);
-  if (btn) btn.setAttribute('aria-expanded', String(isOpen));
+  dropdown.classList.toggle("open", isOpen);
+  if (btn) btn.setAttribute("aria-expanded", String(isOpen));
 }
-
 function toggleDropdown(e) {
   e.stopPropagation();
-  const dropdown = document.getElementById('helpDropdown');
+  const dropdown = document.getElementById("helpDropdown");
   if (!dropdown) return;
-  setDropdownOpen(!dropdown.classList.contains('open'));
+  setDropdownOpen(!dropdown.classList.contains("open"));
 }
+document.addEventListener("click", function() { setDropdownOpen(false); });
+document.addEventListener("keydown", function(e) { if (e.key === "Escape") setDropdownOpen(false); });
 
-document.addEventListener('click', function() {
-  setDropdownOpen(false);
-});
-
-document.addEventListener('keydown', function(e) {
-  if (e.key === 'Escape') setDropdownOpen(false);
-});
+/* ============ DYNAMIC INPUT DIRECTION ============ */
+const studentNameInput = document.getElementById("studentName");
+if (studentNameInput) {
+  studentNameInput.addEventListener("input", () => {
+    const val = studentNameInput.value.trim();
+    studentNameInput.dir = !val ? "rtl" : (/^[\u0590-\u05FF]/.test(val) ? "rtl" : "auto");
+  });
+}
 
 const quizData = [
   // חלק 1: מודל 7 השכבות (OSI)
@@ -400,48 +255,41 @@ const quizData = [
   { q: "מהו שם יחידת הנתונים (PDU) בשכבה 4 (Transport) כאשר משתמשים בפרוטוקול TCP?", opts: ["Frame", "Packet", "Bits", "Segment"], correct: 3, explain: "בשכבה 4 יחידת המידע נקראת Segment (עבור TCP) או Datagram (עבור UDP)." },
   { q: "איזו שכבה במודל OSI אחראית על דחיסה, הצפנה ופורמט המידע (כגון JPEG, ASCII)?", opts: ["Session (שכבה 5)", "Presentation (שכבה 6)", "Application (שכבה 7)", "Transport (שכבה 4)"], correct: 1, explain: "שכבת התצוגה (Presentation) מתרגמת, מצפינה ומדחיסה את המידע לפורמט אחיד." },
   { q: "באיזו שכבה של מודל OSI פועלים כבלים, אותות חשמליים ותדרים אלחוטיים (Wi-Fi)?", opts: ["שכבה 1 - Physical", "שכבה 2 - Data Link", "שכבה 3 - Network", "שכבה 4 - Transport"], correct: 0, explain: "השכבה הפיזית (Physical) עוסקת בהעברת ביטים גולמיים במדיום הפיזי." },
-
   // חלק 2: המרות בינאריות ועשרוניות
   { q: "מהו הערך העשרוני של המספר הבינארי 11000000?", opts: ["128", "224", "240", "192"], correct: 3, explain: "הביטים הדלוקים הם 128 + 64 = 192." },
   { q: "איך מייצגים את המספר העשרוני 255 בבינארית?", opts: ["11111110", "10101010", "11111111", "11001100"], correct: 2, explain: "255 מיוצג ע\"י 8 ביטים דלוקים: 128+64+32+16+8+4+2+1 = 255." },
   { q: "מהו הערך העשרוני של הביט-מסכה הבינארי 11110000?", opts: ["240", "224", "192", "248"], correct: 0, explain: "החישוב: 128 + 64 + 32 + 16 = 240." },
   { q: "מהו הייצוג הבינארי של המספר העשרוני 10?", opts: ["00001100", "00001010", "00001001", "00000110"], correct: 1, explain: "8 + 2 = 10, ולכן הביטים במקומות 8 ו-2 דלוקים: 00001010." },
   { q: "מהו הערך העשרוני של המספר הבינארי 10101000 (האוקטט השני ב-192.168.1.1)?", opts: ["168", "172", "160", "192"], correct: 0, explain: "128 + 32 + 8 = 168." },
-
   // חלק 3: כתובת MAC ותקשורת מקומית
   { q: "ממה מורכבת כתובת MAC פיזית?", opts: ["32 ביטים בפורמט עשרוני", "64 ביטים המיוצגים בבינארית", "48 ביטים (6 בייטים) המיוצגים בתווים הקסדצימליים", "128 ביטים המופרדים בנקודתיים"], correct: 2, explain: "כתובת MAC מורכבת מ-48 ביטים (12 תווים הקסדצימליים)." },
   { q: "מה מייצגים 3 הבייטים (24 הביטים) הראשונים בכתובת MAC?", opts: ["מזהה המחשב הספציפי", "כתובת ה-IP של השרת", "מזהה היצרן של כרטיס הרשת (OUI)", "מסכת רשת המשנה"], correct: 2, explain: "החצי הראשון בכתובת MAC מוקצה ע\"י ארגון IEEE ומזהה את יצרן כרטיס הרשת." },
   { q: "מהי כתובת ה-Broadcast ברמת שכבה 2 (MAC Broadcast)?", opts: ["00:00:00:00:00:00", "FF:FF:FF:FF:FF:FF", "255.255.255.255", "AA:BB:CC:DD:EE:FF"], correct: 1, explain: "בשכבה 2, כתובת שבה כל הביטים הם 1 מיוצגת ב-Hex כ-FF:FF:FF:FF:FF:FF." },
   { q: "איזה פרוטוקול אחראי לתרגם כתובת IP ידועה לכתובת MAC לא ידועה ברשת המקומית?", opts: ["DNS", "DHCP", "ICMP", "ARP"], correct: 3, explain: "פרוטוקול ARP (Address Resolution Protocol) ממפה כתובות IP לכתובות MAC." },
   { q: "איזו הודעת ARP נשלחת לכל המחשבים ברשת המקומית ב-Broadcast כדי לגלות כתובת MAC?", opts: ["ARP Reply", "ARP Ping", "ARP Request", "ARP ICMP"], correct: 2, explain: "הודעת ARP Request נשלחת ב-Broadcast לכל הרשת כדי לשאול 'למי שייכת כתובת ה-IP הזו?'." },
-
   // חלק 4: IPv4, מסכות ופרפיקסים
   { q: "כמה ביטים בסך הכל מרכיבים כתובת IPv4?", opts: ["16 ביטים", "32 ביטים", "48 ביטים", "128 ביטים"], correct: 1, explain: "כתובת IPv4 מורכבת מ-32 ביטים המחולקים ל-4 אוקטטים." },
   { q: "מהי מסכת רשת המשנה המיוצגת בפרפיקס /24?", opts: ["255.0.0.0", "255.255.0.0", "255.255.255.255", "255.255.255.0"], correct: 3, explain: "פרפיקס /24 אומר ש-24 הביטים הראשונים דלוקים, כלומר 255.255.255.0." },
   { q: "מהי מסכת רשת המשנה הדיפולטיבית של פרפיקס /16?", opts: ["255.0.0.0", "255.255.0.0", "255.255.255.0", "255.255.255.128"], correct: 1, explain: "פרפיקס /16 מייצג מסכה של 255.255.0.0." },
   { q: "בסאבנט של /24, כמה ביטים מוקצים עבור מזהה המארח (Host ID)?", opts: ["8 ביטים", "16 ביטים", "24 ביטים", "32 ביטים"], correct: 0, explain: "מתוך 32 ביטים, 24 מוקצים לרשת ונותרים 8 ביטים למארחים (32 - 24 = 8)." },
   { q: "כמה כתובות IP חוקיות שניתן לחלק למחשבים קיימות ברשת /24?", opts: ["256", "254", "255", "252"], correct: 1, explain: "בסך הכל 256 כתובות (2 בחזקת 8), פחות 2 כתובות שמורות (רשת וברודקאסט) = 254." },
-
   // חלק 5: מחלקות IP (Classes)
   { q: "לאיזו מחלקה (Class) שייכת הכתובת 10.20.30.40?", opts: ["Class B", "Class A", "Class C", "Class D"], correct: 1, explain: "אוקטט ראשון בטווח 1-126 שייך למחלקה Class A (טווח 127.0.0.0/8 שמור ל-Loopback)." },
   { q: "לאיזו מחלקה שייכת הכתובת 172.25.100.1?", opts: ["Class A", "Class B", "Class C", "Class D"], correct: 1, explain: "אוקטט ראשון בטווח 128-191 שייך למחלקה Class B." },
   { q: "לאיזו מחלקה שייכת הכתובת 192.168.5.10?", opts: ["Class A", "Class B", "Class D", "Class C"], correct: 3, explain: "אוקטט ראשון בטווח 192-223 שייך למחלקה Class C." },
   { q: "למה משמש טווח הכתובות של Class D (224.0.0.0 עד 239.255.255.255)?", opts: ["שידור לכל הרשת (Broadcast)", "כתובות פרטיות בבית", "שידור לקבוצה מוגדרת (Multicast)", "בדיקות פנימיות של כרטיס הרשת"], correct: 2, explain: "מחלקה D מיועדת לתקשורת Multicast." },
-
   // חלק 6: כתובות פרטיות, ציבוריות וכתובות מיוחדות
   { q: "מהו טווח הכתובות הפרטיות ב-Class C לפי RFC 1918?", opts: ["10.0.0.0 - 10.255.255.255", "192.168.0.0 - 192.168.255.255", "172.16.0.0 - 172.31.255.255", "169.254.0.0 - 169.254.255.255"], correct: 1, explain: "טווח הכתובות הפרטיות ב-Class C הוא 192.168.0.0/16." },
   { q: "איזו כתובת מבין הבאות היא כתובת ציבורית (Public IP) הניתנת לניתוב באינטרנט?", opts: ["10.0.0.1", "172.16.0.5", "192.168.1.25", "8.8.4.4"], correct: 3, explain: "8.8.4.4 (Google DNS) היא כתובת ציבורית. כל השאר פרטיות." },
   { q: "מהי המשמעות של כך שמחשב קיבל כתובת IP בטווח 169.254.x.x?", opts: ["המחשב התחבר בהצלחה לאינטרנט", "חלה שגיאה בקבלת כתובת משרת DHCP, והמחשב הקצה לעצמו כתובת APIPA", "כתובת זו היא כתובת הניתוב הדיפולטיבית של הנתב", "זהו שרת ה-DNS המרכזי של הרשת"], correct: 1, explain: "כתובת APIPA מוקצית אוטומטית ע\"י מערכת ההפעלה כששרת DHCP אינו זמין." },
   { q: "האם מחשב שקיבל כתובת APIPA (169.254.x.x) יכול לגלוש באתרי אינטרנט חיצוניים?", opts: ["כן, ללא הגבלה", "כן, בתנאי שהסוויטש חדש", "לא, כיוון שאין כתובת Default Gateway והכתובת אינה ניתנת לניתוב מחוץ לסגמנט", "רק אם מדובר במחשב נייד"], correct: 2, explain: "כתובת APIPA מאפשרת תקשורת מקומית בלבד ולא גלישה לאינטרנט." },
   { q: "למה משמשת הכתובת המיוחדת 127.0.0.1?", opts: ["בדיקה עצמית של רכיב התקשורת במחשב (Loopback)", "שידור לכל מחשבי הרשת", "כתובת הנתב הדיפולטיבי", "כתובת שרת ה-DHCP"], correct: 0, explain: "127.0.0.1 היא כתובת Loopback המשמשת לבדיקת מחסנית הפרוטוקולים הפנימית (TCP/IP stack)." },
-
   // חלק 7: חישובי רשת - מזהה רשת, ברודקאסט, וטווח חוקי
   { q: "נתונה הכתובת 192.168.1.50/24. מהי כתובת הרשת (Network ID)?", opts: ["192.168.1.1", "192.168.1.0", "192.168.1.255", "192.168.0.0"], correct: 1, explain: "בסאבנט /24, כתובת הרשת מתקבלת מאיפוס האוקטט האחרון ל-0." },
   { q: "נתונה הכתובת 192.168.1.50/24. מהי כתובת ה-Broadcast של הרשת?", opts: ["192.168.1.0", "192.168.1.1", "192.168.255.255", "192.168.1.255"], correct: 3, explain: "בסאבנט /24, כתובת ה-Broadcast מתקבלת כשהאוקטט האחרון הוא 255." },
   { q: "מהי הכתובת החוקית הראשונה שניתן להגדיר על מחשב ברשת 10.0.0.0/8?", opts: ["10.0.0.0", "10.0.0.255", "10.0.0.1", "10.1.0.1"], correct: 2, explain: "הכתובת הראשונה החוקית היא כתובת הרשת פלוס 1 (10.0.0.1)." },
   { q: "מהי הכתובת החוקית האחרונה שניתן להגדיר על מחשב ברשת 192.168.10.0/24?", opts: ["192.168.10.254", "192.168.10.255", "192.168.10.250", "192.168.10.1"], correct: 0, explain: "הכתובת האחרונה החוקית היא כתובת ה-Broadcast פחות 1 (192.168.10.254)." },
   { q: "מדוע לא ניתן להקצות את הכתובת 172.16.255.255/16 למחשב קצה?", opts: ["כי היא כתובת פרטית", "כי היא שייכת למחלקה Class C", "כי זוהי כתובת Broadcast של הרשת", "כי היא כתובת APIPA"], correct: 2, explain: "כתובת שבה כל ביטי המארח הם 1 משמשת ככתובת Broadcast ואינה ניתנת להקצאה למארח." },
-
   // חלק 8: פרוטוקולים, פורטים ופרוטוקולי רשת מקומית
   { q: "איזה פרוטוקול משמש לבדיקת זמינות ואיכות תקשורת בין רכיבים ברשת (פקודת Ping)?", opts: ["ICMP", "ARP", "DHCP", "DNS"], correct: 0, explain: "פרוטוקול ICMP (Internet Control Message Protocol) משמש להודעות שגיאה ובדיקת חיות (Ping)." },
   { q: "איזה פרוטוקול מחלק כתובות IP, מסכות ושרתי DNS באופן אוטומטי למחשבים ברשת?", opts: ["DNS", "ARP", "HTTP", "DHCP"], correct: 3, explain: "DHCP (Dynamic Host Configuration Protocol) מקצה הגדרות רשת באופן אוטומטי." },
@@ -451,7 +299,6 @@ const quizData = [
   { q: "מהם מספרי הפורטים שבהם משתמש פרוטוקול DHCP?", opts: ["Ports 20 ו-21", "Ports 80 ו-443", "Ports 67 ו-68", "Ports 110 ו-25"], correct: 2, explain: "DHCP משתמש בפורטים 67 (שרת) ו-68 (לקוח) מעל UDP." },
   { q: "מהו ההבדל המרכזי בין פרוטוקול TCP ל-UDP בשכבת התחבורה?", opts: ["TCP אינו אמין, UDP אמין מאוד", "TCP מבוסס חיבור ואמין (עם אישור הגעה), UDP אינו מבוסס חיבור ומהיר", "UDP עובד בשכבה 3, TCP בשכבה 2", "אין שום הבדל ביניהם"], correct: 1, explain: "TCP מבטיח הגעת נתונים (Connection-oriented), בעוד UDP מתמקד במהירות (Connectionless)." },
   { q: "מהי 'לחיצת יד משולשת' (3-Way Handshake) ובאיזה פרוטוקול היא מבוצעת?", opts: ["תהליך הקמת חיבור אמין ב-TCP (SYN, SYN-ACK, ACK)", "תהליך התחברות ב-UDP", "תהליך חלוקת IP ב-DHCP", "תהליך תרגום כתובות ב-ARP"], correct: 0, explain: "TCP מקים חיבור באמצעות שלוש הודעות: SYN, SYN-ACK, ACK." },
-
   // חלק 9: שאלות מתקדמות וסוגיות תקשורת
   { q: "מה יתרחש אם שני מחשבים באותה רשת יוגדרו ידנית עם אותה כתובת IP בדיוק?", opts: ["שניהם יגלשו במהירות כפולה", "הנתב ישנה את הכתובת לאחד מהם אוטומטית", "תיווצר התנגשות כתובות (IP Address Conflict) והתקשורת תשתבש", "לא יקרה דבר, הכל יעבוד כרגיל"], correct: 2, explain: "כפילות כתובות IP גורמת להתנגשות (IP Conflict) ומשבשת את ניתוב החבילות." },
   { q: "איזה רכיב ברשת משמש כ'שער יציאה' (Default Gateway) עבור מחשבי הרשת המקומית?", opts: ["המתג (Switch)", "שרת ה-DNS", "כרטיס הרשת של המחשב", "ממשק הנתב (Router) המחובר לרשת המקומית"], correct: 3, explain: "ה-Default Gateway הוא כתובת ה-IP של הנתב המקומי שאליו נשלחת תעבורה המיועדת מחוץ לרשת." },
@@ -467,6 +314,7 @@ const quizData = [
 let userAnswers = {};
 let isSubmitted = false;
 let isTeacherMode = false;
+let isCheckingTeacher = false;
 let isSyncing = false;
 let lastSubmissionPayload = null;
 
@@ -488,7 +336,7 @@ function updateDynamicCounts() {
   const total = quizData.length;
   const progressTitle = document.getElementById("progressTitle");
   if (progressTitle) {
-    progressTitle.textContent = `📝 מבדק בנושא כתובת IP וכתובת MAC (${total} שאלות)`;
+    setBidiText(progressTitle, `📝 מבדק בנושא כתובת IP וכתובת MAC (${total} שאלות)`);
   }
   const quizHeading = document.getElementById("quizHeading");
   if (quizHeading) {
@@ -500,11 +348,9 @@ function renderQuiz() {
   shuffleArray(quizData);
   quizData.forEach(shuffleQuestionOptions);
   updateDynamicCounts();
-
   const container = document.getElementById("quizContainer");
   if (!container) return;
   container.textContent = "";
-
   quizData.forEach((item, qi) => {
     const qDiv = document.createElement("div");
     qDiv.className = "quiz-q";
@@ -520,33 +366,30 @@ function renderQuiz() {
     const qTextDiv = document.createElement("div");
     qTextDiv.className = "quiz-q-text";
     qTextDiv.id = "quiz-q-text-" + qi;
-    qTextDiv.textContent = `${qi + 1}. ${item.q}`;
+    setBidiText(qTextDiv, `${qi + 1}. ${item.q}`);
     qDiv.appendChild(qTextDiv);
 
     const optsDiv = document.createElement("div");
     optsDiv.className = "quiz-opts";
-
     item.opts.forEach((opt, oi) => {
       const b = document.createElement("button");
       b.type = "button";
       b.className = "quiz-opt";
       b.setAttribute("aria-pressed", "false");
-      b.textContent = opt;
+      setBidiText(b, opt);
       b.addEventListener("click", () => selectOption(qi, oi));
       optsDiv.appendChild(b);
     });
-
     qDiv.appendChild(optsDiv);
 
     const explainDiv = document.createElement("div");
     explainDiv.className = "quiz-explain";
     explainDiv.id = "explain-" + qi;
-    explainDiv.textContent = item.explain;
+    setBidiText(explainDiv, item.explain);
     qDiv.appendChild(explainDiv);
 
     container.appendChild(qDiv);
   });
-
   renderStepsBar();
 }
 
@@ -555,7 +398,6 @@ function selectOption(qi, oi) {
   userAnswers[qi] = oi;
   const qCard = document.getElementById("quiz-q-" + qi);
   if (qCard) qCard.classList.remove("unanswered");
-
   const opts = document.querySelectorAll("#quiz-q-" + qi + " .quiz-opt");
   opts.forEach((el, i) => {
     const isSelected = i === oi;
@@ -571,7 +413,6 @@ function renderStepsBar() {
   bar.textContent = "";
   const total = quizData.length;
   const answeredCount = Object.keys(userAnswers).length;
-
   for (let i = 0; i < total; i++) {
     const d = document.createElement("div");
     d.className = "step" + (userAnswers[i] !== undefined ? " done" : "");
@@ -596,7 +437,6 @@ function submitQuiz() {
     return;
   }
   if (isSubmitted) return;
-
   const nameInput = document.getElementById("studentName");
   const studentName = nameInput.value.trim();
   if (!studentName) {
@@ -609,14 +449,12 @@ function submitQuiz() {
   for (let i = 0; i < quizData.length; i++) {
     if (userAnswers[i] === undefined) unansweredIndices.push(i);
   }
-
   if (unansweredIndices.length === quizData.length) {
     alert("טרם ענית על אף שאלה. אנא השב על השאלות לפני ההגשה!");
     const firstCard = document.getElementById("quiz-q-0");
     if (firstCard) firstCard.scrollIntoView({ behavior: "smooth", block: "center" });
     return;
   }
-
   if (unansweredIndices.length > 0) {
     const sample = unansweredIndices.slice(0, 8).map((i) => i + 1).join(", ");
     const suffix = unansweredIndices.length > 8 ? "..." : "";
@@ -637,7 +475,6 @@ function submitQuiz() {
   isSubmitted = true;
   document.querySelectorAll(".quiz-q.unanswered").forEach((el) => el.classList.remove("unanswered"));
   lockQuizControls();
-
   const submitBtn = document.getElementById("submitBtn");
   if (submitBtn) {
     submitBtn.disabled = true;
@@ -659,8 +496,31 @@ function submitQuiz() {
 
   const finalScore = Math.round((correctCount / quizData.length) * 100);
   const box = document.getElementById("completionBox");
-  document.getElementById("scoreTitle").textContent = `כל הכבוד ${studentName}! הציון הסופי שלך: ${finalScore}`;
-  document.getElementById("scoreText").textContent = `ענית נכון על ${correctCount} מתוך ${quizData.length} שאלות (${finalScore}%).`;
+
+  const scoreTitle = document.getElementById("scoreTitle");
+  scoreTitle.textContent = "";
+  scoreTitle.appendChild(document.createTextNode("כל הכבוד "));
+  const nameBdi = document.createElement("bdi");
+  nameBdi.dir = "auto";
+  nameBdi.textContent = studentName;
+  scoreTitle.appendChild(nameBdi);
+  scoreTitle.appendChild(document.createTextNode("! הציון הסופי שלך: "));
+  const scoreBdi = document.createElement("bdi");
+  scoreBdi.dir = "ltr";
+  scoreBdi.className = "bidi-ltr bidi-code";
+  scoreBdi.textContent = String(finalScore);
+  scoreTitle.appendChild(scoreBdi);
+
+  const scoreText = document.getElementById("scoreText");
+  scoreText.textContent = "";
+  scoreText.appendChild(document.createTextNode(`ענית נכון על ${correctCount} מתוך ${quizData.length} שאלות (`));
+  const pctBdi = document.createElement("bdi");
+  pctBdi.dir = "ltr";
+  pctBdi.className = "bidi-ltr";
+  pctBdi.textContent = `${finalScore}%`;
+  scoreText.appendChild(pctBdi);
+  scoreText.appendChild(document.createTextNode(")."));
+
   box.classList.add("show");
   box.scrollIntoView({ behavior: "smooth" });
 
@@ -677,7 +537,6 @@ function submitQuiz() {
 function syncToGoogleSheet(payload) {
   if (isSyncing) return;
   isSyncing = true;
-
   const syncStatus = document.getElementById("syncStatus");
   const retryBtn = document.getElementById("retrySyncBtn");
   if (retryBtn) retryBtn.classList.remove("show");
@@ -685,30 +544,73 @@ function syncToGoogleSheet(payload) {
   syncStatus.classList.add("text-blue-700");
   syncStatus.textContent = "שולח ציון לגיליון המורה...";
 
+  const dataToSend = {
+    ...payload,
+    source: isGoogleAppsScript() ? "GAS Web App" : "External HTML"
+  };
+
+  if (isGoogleAppsScript()) {
+    google.script.run
+      .withSuccessHandler((res) => {
+        isSyncing = false;
+        syncStatus.classList.remove("text-blue-700", "text-red-600");
+        if (res && res.ok) {
+          syncStatus.classList.add("text-emerald-700");
+          const rowNote = res.row ? ` (שורה ${res.row})` : "";
+          syncStatus.textContent = `✔ הציון נרשם בהצלחה בגיליון האלקטרוני של המורה!${rowNote}`;
+        } else {
+          syncStatus.classList.add("text-red-600");
+          syncStatus.textContent = "⚠ השרת לא אישר את שמירת הציון. ניתן לצלם מסך או לנסות שוב.";
+          if (retryBtn) retryBtn.classList.add("show");
+        }
+      })
+      .withFailureHandler((err) => {
+        isSyncing = false;
+        syncStatus.classList.remove("text-blue-700", "text-emerald-700");
+        syncStatus.classList.add("text-red-600");
+        syncStatus.textContent = "⚠ לא ניתן היה לשלוח את הציון לגיליון";
+        if (err && err.message) {
+          syncStatus.appendChild(document.createTextNode(" ("));
+          const errBdi = document.createElement("bdi");
+          errBdi.dir = "auto";
+          errBdi.textContent = err.message;
+          syncStatus.appendChild(errBdi);
+          syncStatus.appendChild(document.createTextNode(")"));
+        }
+        syncStatus.appendChild(document.createTextNode(". ניתן לצלם מסך או לנסות שוב."));
+        if (retryBtn) retryBtn.classList.add("show");
+      })
+      .saveQuizResult(dataToSend);
+    return;
+  }
+
   fetch(GOOGLE_SHEET_WEBHOOK_URL, {
     method: "POST",
     mode: "no-cors",
     headers: { "Content-Type": "text/plain;charset=utf-8" },
-    body: JSON.stringify(payload)
-  }).then((res) => {
-    syncStatus.classList.remove("text-blue-700", "text-red-600");
-    if (res && res.type === "opaque") {
-      syncStatus.classList.add("text-emerald-700");
-      syncStatus.textContent = "בקשת שמירת הציון נשלחה לגיליון המורה (עקב מגבלות דפדפן, לא ניתן לאמת קבלה אוטומטית מהשרת).";
-    } else if (res && res.ok) {
-      syncStatus.classList.add("text-emerald-700");
-      syncStatus.textContent = "✔ הציון נרשם בהצלחה בגיליון האלקטרוני של המורה!";
-    } else {
-      throw new Error("Server response not ok");
-    }
-  }).catch(() => {
-    syncStatus.classList.remove("text-blue-700", "text-emerald-700");
-    syncStatus.classList.add("text-red-600");
-    syncStatus.textContent = "⚠ לא ניתן היה לשלוח את הציון לגיליון (תקלת רשת). ניתן לצלם מסך או לנסות שוב.";
-    if (retryBtn) retryBtn.classList.add("show");
-  }).finally(() => {
-    isSyncing = false;
-  });
+    body: JSON.stringify(dataToSend)
+  })
+    .then((res) => {
+      syncStatus.classList.remove("text-blue-700", "text-red-600");
+      if (res && res.type === "opaque") {
+        syncStatus.classList.add("text-emerald-700");
+        syncStatus.textContent = "בקשת שמירת הציון נשלחה לגיליון המורה (עקב מגבלות דפדפן, לא ניתן לאמת קבלה אוטומטית מהשרת).";
+      } else if (res && res.ok) {
+        syncStatus.classList.add("text-emerald-700");
+        syncStatus.textContent = "✔ הציון נרשם בהצלחה בגיליון האלקטרוני של המורה!";
+      } else {
+        throw new Error("Server response not ok");
+      }
+    })
+    .catch(() => {
+      syncStatus.classList.remove("text-blue-700", "text-emerald-700");
+      syncStatus.classList.add("text-red-600");
+      syncStatus.textContent = "⚠ לא ניתן היה לשלוח את הציון לגיליון (תקלת רשת). ניתן לצלם מסך או לנסות שוב.";
+      if (retryBtn) retryBtn.classList.add("show");
+    })
+    .finally(() => {
+      isSyncing = false;
+    });
 }
 
 function retrySync() {
@@ -716,48 +618,109 @@ function retrySync() {
   syncToGoogleSheet(lastSubmissionPayload);
 }
 
-function unlockTeacherAnswers() {
-  const pwd = prompt("הזן סיסמת מורה לצפייה בתשובות הנכונות:");
-  if (pwd === "sahar") {
-    isTeacherMode = true;
-    lockQuizControls();
+function setTeacherButtonsDisabled(disabled) {
+  const teacherBtn = document.getElementById("teacherBtn");
+  const trackBtn = document.getElementById("trackBtn");
+  if (teacherBtn) teacherBtn.disabled = disabled;
+  if (trackBtn) trackBtn.disabled = disabled;
+}
 
-    const submitBtn = document.getElementById("submitBtn");
-    if (submitBtn && !isSubmitted) {
-      submitBtn.disabled = true;
-      submitBtn.textContent = "מצב תצוגת מורה — ההגשה נעולה";
-    }
-
-    const banner = document.getElementById("teacherBanner");
-    if (banner) banner.classList.add("show");
-
-    quizData.forEach((item, qi) => {
-      const opts = document.querySelectorAll("#quiz-q-" + qi + " .quiz-opt");
-      opts.forEach((el, i) => {
-        if (i === item.correct) el.classList.add("correct");
-      });
-      const explainEl = document.getElementById("explain-" + qi);
-      if (explainEl) explainEl.classList.add("show");
-    });
-  } else if (pwd !== null) {
-    alert("סיסמה שגויה!");
+function showTeacherAnswersUI() {
+  isTeacherMode = true;
+  lockQuizControls();
+  const submitBtn = document.getElementById("submitBtn");
+  if (submitBtn && !isSubmitted) {
+    submitBtn.disabled = true;
+    submitBtn.textContent = "מצב תצוגת מורה — ההגשה נעולה";
   }
+  const banner = document.getElementById("teacherBanner");
+  if (banner) banner.classList.add("show");
+  quizData.forEach((item, qi) => {
+    const opts = document.querySelectorAll("#quiz-q-" + qi + " .quiz-opt");
+    opts.forEach((el, i) => {
+      if (i === item.correct) el.classList.add("correct");
+    });
+    const explainEl = document.getElementById("explain-" + qi);
+    if (explainEl) explainEl.classList.add("show");
+  });
+}
+
+function showTrackingLink(url) {
+  const box = document.getElementById("trackingLinkBox");
+  if (!box) return;
+  box.textContent = "";
+  box.appendChild(document.createTextNode("הגישה לגיליון אושרה! "));
+  const link = document.createElement("a");
+  link.href = url;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  link.className = "tracking-inline-link";
+  link.textContent = "לחץ כאן לפתיחת גיליון המעקב ↗";
+  box.appendChild(link);
+  box.classList.add("show");
+}
+
+function unlockTeacherAnswers() {
+  if (isCheckingTeacher) return;
+  if (!isGoogleAppsScript()) {
+    alert("כניסת מורה מאובטחת זמינה בגרסת ה-Web App של Google Apps Script בלבד.");
+    return;
+  }
+  const pwd = prompt("הזן סיסמת מורה לצפייה בתשובות הנכונות:");
+  if (pwd === null || !pwd.trim()) return;
+
+  isCheckingTeacher = true;
+  setTeacherButtonsDisabled(true);
+  google.script.run
+    .withSuccessHandler((res) => {
+      isCheckingTeacher = false;
+      setTeacherButtonsDisabled(false);
+      if (res && res.ok) {
+        showTeacherAnswersUI();
+      } else {
+        alert(res && res.error ? res.error : "סיסמה שגויה!");
+      }
+    })
+    .withFailureHandler((err) => {
+      isCheckingTeacher = false;
+      setTeacherButtonsDisabled(false);
+      const msg = err && err.message ? err.message : "שגיאה בבדיקת הסיסמה בשרת";
+      alert(msg);
+    })
+    .verifyTeacherPassword(pwd);
 }
 
 function openTrackingSheet() {
-  const pwd = prompt("הזן סיסמת מורה לצפייה בגיליון המעקב:");
-  if (pwd === "sahar") {
-    window.open(
-      "https://docs.google.com/spreadsheets/d/1292ubxoH-r6-cytXRR0Dpi_7-vETixehBBRkkQ55-d0/edit?usp=drivesdk",
-      "_blank",
-      "noopener,noreferrer"
-    );
-  } else if (pwd !== null) {
-    alert("סיסמה שגויה!");
+  if (isCheckingTeacher) return;
+  if (!isGoogleAppsScript()) {
+    alert("פתיחת גיליון המעקב המאובטחת זמינה בגרסת ה-Web App של Google Apps Script בלבד.");
+    return;
   }
+  const pwd = prompt("הזן סיסמת מורה לצפייה בגיליון המעקב:");
+  if (pwd === null || !pwd.trim()) return;
+
+  isCheckingTeacher = true;
+  setTeacherButtonsDisabled(true);
+  google.script.run
+    .withSuccessHandler((res) => {
+      isCheckingTeacher = false;
+      setTeacherButtonsDisabled(false);
+      if (res && res.ok && res.url) {
+        showTrackingLink(res.url);
+        window.open(res.url, "_blank", "noopener,noreferrer");
+      } else {
+        alert(res && res.error ? res.error : "סיסמה שגויה!");
+      }
+    })
+    .withFailureHandler((err) => {
+      isCheckingTeacher = false;
+      setTeacherButtonsDisabled(false);
+      const msg = err && err.message ? err.message : "שגיאה בבדיקת הסיסמה בשרת";
+      alert(msg);
+    })
+    .getTrackingSheetUrl(pwd);
 }
 
-// הפעלת רינדור השאלות בטעינת הדף
 renderQuiz();
 </script>
 </body>
